@@ -4,6 +4,8 @@
 
 体验路径：玩 → 猜 → 操作 → 观察 → 理解 → 分享。
 
+**在线体验：<https://1231234567812.github.io/AI-Playground/>**
+
 > 项目处于早期开发阶段，页面和实验会逐步补齐。
 
 ## 首期功能
@@ -18,7 +20,7 @@
 - HTML5、CSS3、原生 JavaScript
 - SVG
 - 无框架、无后端、无数据库、无构建步骤
-- 目标部署：GitHub Pages
+- 部署：GitHub Pages（已上线）
 
 ## 本地运行
 
@@ -40,8 +42,7 @@ python3 -m http.server 8000
 ├── style.css
 ├── script.js
 ├── README.md
-├── LICENSE
-└── docs/          # 需求、架构、开发进度（后续补充）
+└── LICENSE
 ```
 
 ## 许可
