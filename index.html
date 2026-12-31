@@ -3,13 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Playground</title>
+    <title>AI 拆解实验室 — 动手弄懂 AI 的原理</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="site-header">
-      
+      <span class="brand">AI 拆解实验室</span>
+      <nav class="site-nav" aria-label="站点导航">
+        <a class="nav-link" href="https://github.com/1231234567812/AI-Playground" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-primary" href="#experiments">开始拆解</a>
+      </nav>
     </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-badge">零基础 · 动手玩 · 看得懂</p>
+        <h1>把 AI 拆开，看看里面</h1>
+        <p class="hero-sub">一个不用写代码的 AI 小实验站：玩一玩、猜一猜，就能亲眼看见它是怎么想、怎么错的。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#experiments">开始第一个实验</a>
+          <a class="btn btn-secondary" href="#experiments">先逛逛三个实验</a>
+        </div>
+        <div class="hero-demo">
+          <input class="input" id="hero-input" type="text" maxlength="40" placeholder="打一句话，看它被切成小块" aria-label="输入一句话看 token 切分演示" autocomplete="off" />
+          <div id="hero-tokens" class="token-strip" aria-live="polite">在上面打一句话试试</div>
+          <p class="hero-demo-note">教学模拟切分，非真实 tokenizer</p>
+        </div>
+      </section>
+
+      <section id="experiments" class="cards">
+        <article class="card" data-exp="token">
+          <div class="card-head"><span class="badge">建造中</span></div>
+          <h2 class="card-title"><span class="exp-num">01</span> Token 切分</h2>
+          <p class="card-desc">你以为 AI 认字？它其实是先把你的话切成小碎块再认的。在输入框里随便打一句，看看被切成了哪几块、哪一块最出乎你意料。</p>
+          <a class="btn btn-secondary card-btn" href="experiments/token.html">切一句话试试</a>
+        </article>
+
+        <article class="card" data-exp="temperature">
+          <div class="card-head"><span class="badge">建造中</span></div>
+          <h2 class="card-title"><span class="exp-num">02</span> 温度与随机性</h2>
+          <p class="card-desc">同一个问题问两遍，回答居然不一样——秘密全在一个旋钮上。把「温度」从 0 拧到最高，看回答从永远最稳，一路变成放飞自我。</p>
+          <a class="btn btn-secondary card-btn" href="experiments/temperature.html">拧拧温度旋钮</a>
+        </article>
+
+        <article class="card" data-exp="attention">
+          <div class="card-head"><span class="badge">建造中</span></div>
+          <h2 class="card-title"><span class="exp-num">03</span> 注意力</h2>
+          <p class="card-desc">「她」指的是谁？AI 也得回头在句子里找答案。点住任意一个词，看它的「目光」落在哪几个词上。</p>
+          <a class="btn btn-secondary card-btn" href="experiments/attention.html">看看它盯着谁</a>
+        </article>
+      </section>
+
+      <section class="why">
+        <p class="why-text">看十篇科普，不如亲手摸一次。猜错一回、再看它对一回，那个「原来如此」的瞬间，就是这里想给你的。</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-note">本站实验用于理解原理，教学数据为模拟演示，不代表真实 AI 的回答。</p>
+      <p class="footer-meta"><span class="footer-year">© 2026</span> · <a class="footer-link" href="https://github.com/1231234567812/AI-Playground" target="_blank" rel="noreferrer">GitHub</a></p>
+    </footer>
+
     <script src="script.js"></script>
   </body>
 </html>
