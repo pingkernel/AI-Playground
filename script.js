@@ -1,61 +1,18 @@
 /* AI-Playground · hero「教学模拟 token 切分」演示
  * ⚠️ 确定性规则模拟，仅示意 token 概念，非真实 tokenizer。
- * 真实分词器（BPE/WordPiece）按语料统计合并子词，这里换成拍定的固定规则，
- * 换来「同一输入永远切成同一组块」，方便对照讲解；页面上的可见标注由 HTML 负责。
+ * 切分规则在 js/tokenizer.js（与 scripts/verify-data.py 的复刻同步）；
+ * 页面上的可见标注由 HTML 负责。
  */
+import { splitTokens, tokenColorIndex } from './js/tokenizer.js';
+
 (function () {
   'use strict';
 
-  const EN_LEN = 4;        // 英文/数字每 4 字符一块
-  const T_COUNT = 6;       // t0..t5 六个配色类，按序轮换
   const DEBOUNCE_MS = 120; // 连续打字压一压，避免每敲一键就重建一遍 DOM
 
   const input = document.getElementById('hero-input');
   const strip = document.getElementById('hero-tokens');
   if (!input || !strip) return; // 防御式：缺关键元素就静默退出，不在别的页面报错
-
-  /* ── 切分：纯函数、无随机、无状态，保证同一输入永远同一结果 ── */
-
-  // 空格/标点是分隔符：标点一字符一块，空格不占块；
-  // 三个捕获组对应「中文 / 英文数字 / 其他符号」，分组后走各自的细切规则
-  const SEG_RE = /(\p{Script=Han}+)|([\p{L}\p{N}]+)|([^\s\p{L}\p{N}])/gu;
-
-  function splitTokens(text) {
-    const out = [];
-    let m;
-    SEG_RE.lastIndex = 0; // 全局正则会记住上次位置，复用前先归零
-    while ((m = SEG_RE.exec(text)) !== null) {
-      if (m[1]) addAll(out, chunkZh(m[1]));      // 中文：2~3 字一组
-      else if (m[2]) addAll(out, chunkEn(m[2])); // 英文/数字：每 4 字符一块
-      else out.push(m[3]);                       // 标点：单独成块
-    }
-    return out;
-  }
-
-  // 中文按 2~3 字一组：剩 5+ 字先切 3，剩 4 切成 2+2，剩 2/3 整块收尾
-  function chunkZh(s) {
-    const out = [];
-    let i = 0;
-    while (i < s.length) {
-      const rest = s.length - i;
-      const n = rest > 4 ? 3 : (rest === 4 ? 2 : rest);
-      out.push(s.slice(i, i + n));
-      i += n;
-    }
-    return out;
-  }
-
-  // 英文/数字按每 4 字符硬切，不足一块原样保留（world → worl|d）
-  function chunkEn(s) {
-    const out = [];
-    for (let i = 0; i < s.length; i += EN_LEN) out.push(s.slice(i, i + EN_LEN));
-    return out;
-  }
-
-  function addAll(out, items) {
-    for (const it of items) out.push(it);
-    return out;
-  }
 
   /* ── 渲染 ── */
 
@@ -72,7 +29,7 @@
     }
     chunks.forEach(function (chunk, i) {
       const tok = document.createElement('span');
-      tok.className = 'tok t' + (i % T_COUNT); // 颜色交给 CSS 的 t0..t5，JS 只管类名
+      tok.className = 'tok t' + tokenColorIndex(i); // 颜色交给 CSS 的 t0..t5，轮换规则统一在 tokenizer
       tok.textContent = chunk;                 // 用 textContent 而非 innerHTML，防注入
       tok.setAttribute('aria-hidden', 'true'); // 视觉方块对读屏是噪音，统一交给摘要播报
       frag.appendChild(tok);
@@ -84,13 +41,29 @@
   }
 
   function update() {
-    render(splitTokens(input.value));
+    // tokenizer 默认返回 space 块；hero 渲染前丢弃，空格也就不占配色轮换
+    render(splitTokens(input.value)
+      .filter(function (b) { return b.type !== 'space'; })
+      .map(function (b) { return b.text; }));
   }
 
   /* ── 事件 ── */
 
+  // IME 门闸：拼音组合期间 input 给的是未选字的中间态，此刻切分只会把半截
+  // 拼音切成块、还让读屏连环播报；compositionend 才是「一句话成型」的时刻
+  let composing = false;
   let timer = 0;
+
+  input.addEventListener('compositionstart', function () {
+    composing = true;
+    clearTimeout(timer); // 撤掉可能已排下的防抖渲染，组合期间条带保持静止
+  });
+  input.addEventListener('compositionend', function () {
+    composing = false;
+    update(); // 选字完成立即成型，不等防抖
+  });
   input.addEventListener('input', function () {
+    if (composing) return; // 组合中：忽略，避免渲染半截拼音
     clearTimeout(timer);
     timer = setTimeout(update, DEBOUNCE_MS);
   });
@@ -111,5 +84,35 @@
     if (card) card.classList.remove('is-focused');
   });
 
-  update(); // 首屏渲染：空输入 → 恢复提示语 + 摘要「已切成 0 块」
+  // 预设例句：样式由 CSS 的 .demo-presets/.demo-chip 负责，这里只造 DOM
+  function initPresets() {
+    const box = input.closest('.hero-demo');
+    if (!box) return; // 防御式：容器不在就跳过预设，不影响主功能
+    // 家庭 emoji 用转义写死（男+ZWJ+女+ZWJ+女），避免复制粘贴弄丢不可见的 ZWJ
+    const family = '\u{1F468}\u200D\u{1F469}\u200D\u{1F467} 会切成几块？';
+    const group = document.createElement('div');
+    group.className = 'demo-presets';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', '预设例句');
+    ['你好 world，AI！', '人工智能正在改变世界', family].forEach(function (text) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'demo-chip';
+      chip.textContent = text;
+      chip.addEventListener('click', function () {
+        input.value = text;
+        update(); // 程序填值不触发 input 事件，直接渲染，不受 composing 门闸影响
+      });
+      group.appendChild(chip);
+    });
+    box.insertBefore(group, strip.nextSibling); // 放在 token 条之后
+  }
+
+  function initDemo() {
+    if (!input.value) input.value = '你好 world，AI！'; // 首屏默认演示，条带别空着
+    initPresets();
+    update();
+  }
+
+  initDemo();
 })();

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="实验 02 · 温度与随机性：拧一拧温度旋钮，看候选词概率从一家独大到冷门乱入——AI 回答的随机性就藏在这一个参数里。（教学模拟，硬编码数据）" />
+    <title>02 · 温度与随机性 — AI 拆解实验室</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <!-- 区 1 · sticky 页头：返回 + 教学模拟徽标 -->
+    <header class="site-header">
+      <a class="nav-link" href="../index.html">← 返回首页</a>
+      <span class="badge badge--sim">教学模拟 · 硬编码数据</span>
+    </header>
+
+    <main>
+      <!-- 区 2 · h1 与一句话结论 -->
+      <section class="page-intro">
+        <h1>02 · 温度与随机性</h1>
+        <p class="conclusion">回答怎么挑，由温度说了算。</p>
+      </section>
+
+      <!-- 区 3 · 比喻卡（签筒版） -->
+      <section class="metaphor">
+        <article class="card">
+          <h2 class="metaphor-title">先打个比方</h2>
+          <p class="metaphor-text">AI 写下一个词像从签筒里抽签：温度低，筒里几乎全是稳妥签；温度高，冷门签也混了进来。</p>
+        </article>
+      </section>
+
+      <!-- 区 4 · 核心演示卡 -->
+      <section id="demo" class="playground">
+        <article class="card">
+          <h2 class="demo-title">拧拧温度旋钮</h2>
+
+          <div class="slider-block">
+            <div class="slider-head">
+              <label class="slider-label" for="temp-slider">温度</label>
+              <span class="temp-bubble" id="temp-value" aria-hidden="true">1.0</span>
+            </div>
+            <!-- min=0 使 0/0.5/1.0/1.5/2.0 五档全部落在步进网格；0.05 下限钳制由 temperature.js 兜底（DATA-temperature 规格不变） -->
+            <input type="range" class="slider" id="temp-slider" min="0" max="2.5" step="0.1" value="1.0" />
+            <div class="slider-ticks" aria-hidden="true">
+              <span>0</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0</span>
+            </div>
+            <div class="slider-tags">
+              <span class="slider-tag">认准答案</span>
+              <span class="slider-tag">正常发挥</span>
+              <span class="slider-tag">放飞自我</span>
+            </div>
+          </div>
+
+          <div class="demo-presets scene-picker" role="group" aria-label="场景切换">
+            <button type="button" class="demo-chip" id="scene-1" data-scene="1" aria-pressed="true">今天天气真___</button>
+            <button type="button" class="demo-chip" id="scene-2" data-scene="2" aria-pressed="false">人工智能会___</button>
+            <button type="button" class="demo-chip" id="scene-3" data-scene="3" aria-pressed="false">早上一杯___</button>
+          </div>
+
+          <div class="prob-head">
+            <h3 class="prob-title">候选词概率</h3>
+            <span class="cred" data-tier="demo">演示数据</span>
+          </div>
+          <!-- 行式条形图：8 行 = 8 候选（DATA-temperature 场景 1 @ T=1.0 初始值）。
+               JS 波：行宽写 --w、数值写 .prob-pct；排名透明度按 DESIGN §8.2 阶梯 1/.75/.5/.35 落在 .prob-row:nth-child。
+               移动端前 5 行常显：第 6-8 行挂 .prob-row--extra，CSS 波 @media 收起 -->
+          <ol id="prob-bars" class="prob-bars">
+            <li class="prob-row is-top"><span class="prob-label">好<span class="top-badge">最可能</span></span><span class="prob-track"><i class="prob-fill" style="--w:57%"></i></span><span class="prob-pct">57.0%</span></li>
+            <li class="prob-row"><span class="prob-label">棒<span class="top-badge">最可能</span></span><span class="prob-track"><i class="prob-fill" style="--w:25.6%"></i></span><span class="prob-pct">25.6%</span></li>
+            <li class="prob-row"><span class="prob-label">冷<span class="top-badge">最可能</span></span><span class="prob-track"><i class="prob-fill" style="--w:8.5%"></i></span><span class="prob-pct">8.5%</span></li>
+            <li class="prob-row"><span class="prob-label">热<span class="top-badge">最可能</span></span><span class="prob-track"><i class="prob-fill" style="--w:4.7%"></i></span><span class="prob-pct">4.7%</span></li>
+            <li class="prob-row"><span class="prob-label">潮<span class="top-badge">最可能</span></span><span class="prob-track"><i class="prob-fill" style="--w:2.3%"></i></span><span class="prob-pct">2.3%</span></li>
+            <li class="prob-row prob-row--extra"><span class="prob-label">糟<span class="top-badge">最可能</span></span><span class="prob-track"><i class="prob-fill" style="--w:1.4%"></i></span><span class="prob-pct">1.4%</span></li>
+            <li class="prob-row prob-row--extra"><span class="prob-label">蓝<span class="top-badge">最可能</span></span><span class="prob-track"><i class="prob-fill" style="--w:0.3%"></i></span><span class="prob-pct">0.3%</span></li>
+            <li class="prob-row prob-row--extra"><span class="prob-label">甜<span class="top-badge">最可能</span></span><span class="prob-track"><i class="prob-fill" style="--w:0.2%"></i></span><span class="prob-pct">0.2%</span></li>
+          </ol>
+          <!-- 批 B：点击切换 aria-expanded 与按钮文案（展开其余/收起），并给 #prob-bars 挂 .is-expanded 驱动 .prob-row--extra 显隐 -->
+          <button type="button" id="prob-expand" class="toggle" aria-expanded="false" aria-controls="prob-bars">展开其余</button>
+        </article>
+      </section>
+
+      <!-- 区 5 · 双栏对照（预写演示） -->
+      <section class="compare" aria-label="低温与高温对照">
+        <div class="compare-grid">
+          <article class="card compare-card compare-low">
+            <h2 class="compare-title">低温 0.2 · 问十遍答十遍一样</h2>
+            <ol class="compare-list">
+              <li>今天天气真好，适合出门散步。</li>
+              <li>今天天气真棒，咱们去公园野餐吧。</li>
+            </ol>
+          </article>
+          <article class="card compare-card compare-high">
+            <h2 class="compare-title">高温 1.8 · 每一遍都不太一样</h2>
+            <ol class="compare-list">
+              <li>今天天气真甜，闻起来像融化的棉花糖。</li>
+              <li>今天天气真蓝，抬头像看一片倒过来的海。</li>
+            </ol>
+          </article>
+        </div>
+        <p class="compare-note">预写演示，非实时模型。</p>
+      </section>
+
+      <!-- 区 6 · 查看数学折叠层 -->
+      <section class="math">
+        <article class="card">
+          <details class="math-fold">
+            <summary>想知道温度在数学里干了什么？</summary>
+            <p class="math-flow"><code>logits → ÷T → softmax → 概率</code></p>
+            <p class="math-text">把每个候选词的得分除以温度再转成概率——除得越狠（低温），概率差距越悬殊，选词越固定。</p>
+          </details>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-note">所有计算都在你的浏览器里完成，不发送任何数据。</p>
+    </footer>
+
+    <!-- 页面私有，样式归 style.css experiments 分区：page-intro / conclusion / metaphor / metaphor-title / metaphor-text / playground / demo-title / slider-block / slider-head / slider-label / temp-bubble / slider-ticks / slider-tags / slider-tag / scene-picker / prob-head / prob-title / prob-bars / prob-row / prob-row--extra / prob-label / prob-track / prob-fill / prob-pct / compare / compare-grid / compare-card / compare-low / compare-high / compare-title / compare-list / compare-note / math / math-fold / math-flow / math-text -->
+    <!-- temperature.js 待批 B 创建：消费 DATA-temperature logits 重算 softmax（滑块重算/场景切换/数值气泡） -->
+    <script type="module" src="./temperature.js"></script>
+  </body>
+</html>
