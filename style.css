@@ -281,32 +281,6 @@ a { color: inherit; }
   padding: 96px 0 72px;
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 30px;
-  padding: 0 16px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-strong);
-  background: color-mix(in srgb, var(--card) 60%, transparent);
-  font-size: 13px;
-  color: var(--text-2);
-  margin-bottom: 28px;
-}
-
-.pill b { color: var(--text); font-weight: 600; }
-
-.pill .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  animation: fx-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes fx-pulse { 50% { opacity: .35; } }
-
 h1 {
   font-size: clamp(38px, 6.2vw, 62px);
   line-height: 1.14;
@@ -317,16 +291,10 @@ h1 {
   text-wrap: balance;
 }
 
-/* 渐变字：亮色下 --accent-2 自动变深更可读（v4 裁决翻转） */
+/* 标题强调字：实色（渐变字已按设计门禁移除） */
 .grad {
-  background: linear-gradient(92deg, var(--accent) 10%, var(--accent-2) 45%, var(--gold) 75%, var(--accent)) no-repeat 0 50%/200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: fx-gmove 6s linear infinite;
+  color: var(--accent);
 }
-
-@keyframes fx-gmove { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
 
 .hero-sub {
   color: var(--text-2);
@@ -363,12 +331,12 @@ h1 {
 
 /* 发光按钮：hover ring-4 是 dub 发光感的全部秘密 */
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent), 0 8px 32px color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   transform: translateY(-1px);
 }
 
