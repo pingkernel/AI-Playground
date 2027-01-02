@@ -547,7 +547,8 @@ import Lenis from './vendor/lenis.mjs';
       window.__lenis = new Lenis({
         autoRaf: true,
         anchors: true,
-        lerp: 0.1,
+        lerp: 0.18,
+        wheelMultiplier: 1.8,
         smoothWheel: true,
         syncTouch: false,
         respectReducedMotion: true,
