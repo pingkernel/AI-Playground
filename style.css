@@ -30,7 +30,7 @@
   --accent-2:      #CFE5D8;   /* 高亮次强调（浅鼠尾草） */
   --gold:          #A9CDB8;
   --accent-ink:    #123B36;   /* 深松针字配 #A9CDB8 按钮 */
-  --glow-opacity:  0.14;
+  --glow-opacity:  0.30;
   --tex-op:        0.04;
 
   /* 字体层级（零外部 webfont，纯系统字体栈） */
@@ -97,7 +97,7 @@
   --accent-2:      #2E6655;   /* 次强调压深以满足浅底文字 ≥4.5:1 */
   --gold:          #123B36;
   --accent-ink:    #F8F5F1;
-  --glow-opacity:  0.12;
+  --glow-opacity:  0.18;
   --tex-op:        0.045;
   --shadow-card:   0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px rgba(18, 59, 54, 0.06);
   --shadow-pop:    0 18px 44px rgba(18, 59, 54, 0.14);
@@ -148,6 +148,28 @@ html {
   scroll-behavior: smooth;
   text-autospace: normal;
   text-spacing-trim: normal;
+}
+
+/* Lenis 平滑滚动（js/vendor/lenis.mjs）：接管滚轮时关掉原生 smooth，避免双层缓动 */
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 /* 跨页面平滑过渡（现代浏览器原生 MPA View Transitions） */
@@ -301,26 +323,46 @@ a {
   display: none;
 }
 
+/* 背景柔光：大半径、低透明度、强模糊，暗部过渡平滑不出色带 */
 .glow {
-  display: none;
+  position: absolute;
+  inset: -20% -10%;
+  opacity: var(--glow-opacity);
+  background:
+    radial-gradient(46% 42% at 16% 6%, var(--palette-sage), transparent 70%),
+    radial-gradient(40% 44% at 90% 18%, var(--palette-jade), transparent 72%);
+  filter: blur(48px);
+  will-change: transform;
 }
 
 .grid-bg {
   position: absolute;
   inset: 0;
-  opacity: 0.45;
+  opacity: 0.28;
   background-image:
     linear-gradient(rgba(248, 245, 241, var(--tex-op)) 1px, transparent 1px),
     linear-gradient(90deg, rgba(248, 245, 241, var(--tex-op)) 1px, transparent 1px);
-  background-size: 96px 96px;
-  -webkit-mask-image: linear-gradient(to bottom, var(--text) 0%, transparent 72%);
-  mask-image: linear-gradient(to bottom, var(--text) 0%, transparent 72%);
+  background-size: 120px 120px;
+  -webkit-mask-image: radial-gradient(85% 70% at 50% 0%, var(--text) 0%, transparent 78%);
+  mask-image: radial-gradient(85% 70% at 50% 0%, var(--text) 0%, transparent 78%);
 }
 
 [data-theme="light"] .grid-bg {
   background-image:
     linear-gradient(rgba(52, 63, 86, var(--tex-op)) 1px, transparent 1px),
     linear-gradient(90deg, rgba(52, 63, 86, var(--tex-op)) 1px, transparent 1px);
+}
+
+/* 细颗粒：压掉暗部渐变色带（≤5%，不抢内容） */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 /* ---------- ③ 布局与导航（杂志刊头） ---------- */
@@ -2387,6 +2429,41 @@ a.card::after,
   pointer-events: none;
 }
 
+/* 鼠标跟随光晕：落在内容背后，不挡文字 */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.75;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 26%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 8%, transparent) 42%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  transition: opacity 0.3s var(--ease);
+  will-change: transform;
+}
+
+.cursor-glow.is-active {
+  opacity: 1;
+}
+
+[data-theme="light"] .cursor-glow {
+  opacity: 0.45;
+}
+
+[data-theme="light"] .cursor-glow.is-active {
+  opacity: 0.65;
+}
+
 /* ---------- ⑫ 动效尊重系统设置 ---------- */
 @media (prefers-reduced-motion: reduce) {
   .meteor-layer,
@@ -2397,6 +2474,9 @@ a.card::after,
     animation: none;
   }
   .cursor-trail {
+    display: none;
+  }
+  .cursor-glow {
     display: none;
   }
   *,

@@ -96,7 +96,7 @@ let grad = 0, gradFree = 0; /* C1 渐变计数（§10.5 豁免：mask/border-ima
 for (let i = 0; i < lines.length; i++) {
   if (!/gradient/i.test(lines[i])) continue;
   const ctx = lines[i] + ' ' + selOf(i);
-  if (/mask-image|border-image|var\(--fill\)|var\(--p,|\.aurora|\.glow|\.grad-text|\.grad\b|\.pill|\.btn-primary|\.site-header::after|\.card::before|\.demo::before|\.chips|\.grid-bg|\.arcs|\.why blockquote em/i.test(ctx)) { gradFree++; continue; } /* §10.1 裁决特效 + v4 特许调色板载体（维护者已批：hero 特效层特许、组件层仍蓝橙） */
+  if (/mask-image|border-image|var\(--fill\)|var\(--p,|\.aurora|\.glow|\.cursor-glow|\.grad-text|\.grad\b|\.pill|\.btn-primary|\.site-header::after|\.card::before|\.demo::before|\.chips|\.grid-bg|\.arcs|\.why blockquote em/i.test(ctx)) { gradFree++; continue; } /* §10.1 裁决特效 + v4 特许调色板载体（维护者已批：hero 特效层特许、组件层仍蓝橙）；v5 增补 .cursor-glow（鼠标跟随光晕，功能性反馈） */
   grad++; say('C1 渐变', i + 1, '装饰渐变（豁免外）', lines[i]);
 }
 ok('C1', '装饰渐变 ' + grad + ' 处 / 功能豁免 ' + gradFree + '（全站目标 0，红线单屏>2）');

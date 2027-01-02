@@ -3,6 +3,8 @@
  * 特性：滚动进度细线 / IntersectionObserver 分层入场 / 按钮磁吸 / 卡片光斑跟随 / 计数器跳动 / token 错峰入场。
  * 全面尊重 prefers-reduced-motion: reduce。
  */
+import Lenis from './vendor/lenis.mjs';
+
 (function () {
   'use strict';
 
@@ -524,16 +526,78 @@
 
   function boot() {
     initScrollProgress();
+    initSmoothScroll();
     initScrollReveal();
     initMagnetic();
     initCardSpotlight();
     initDynamicPop();
     initPointerFX();
+    initCursorGlow();
     initParallax();
     initPageTransitions();
     initMeteors();
     initTiltVisuals();
     initScrambleText();
+  }
+
+  /* ── 14. Lenis 平滑滚动：桌面滚轮惯性 + 锚点平滑；触摸与「减少动态效果」保留原生 ── */
+  function initSmoothScroll() {
+    if (reduced) return;
+    try {
+      window.__lenis = new Lenis({
+        autoRaf: true,
+        anchors: true,
+        lerp: 0.1,
+        smoothWheel: true,
+        syncTouch: false,
+        respectReducedMotion: true,
+      });
+    } catch (_) {}
+  }
+
+  /* ── 15. 鼠标跟随光晕：落在内容背后，平滑 lerp，交互元素上提亮 ── */
+  function initCursorGlow() {
+    if (reduced || !finePointer) return;
+    const glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    glow.style.transform = 'translate3d(-800px,-800px,0)';
+    document.body.appendChild(glow);
+
+    let x = -800;
+    let y = -800;
+    let cx = x;
+    let cy = y;
+    let raf = 0;
+
+    function frame() {
+      cx += (x - cx) * 0.12;
+      cy += (y - cy) * 0.12;
+      glow.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+      raf = Math.abs(x - cx) > 0.4 || Math.abs(y - cy) > 0.4 ? requestAnimationFrame(frame) : 0;
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      x = e.clientX;
+      y = e.clientY;
+      glow.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+
+    document.addEventListener('pointerover', (e) => {
+      const hit = e.target && e.target.closest ? e.target.closest('a, button, .tok, .demo-chip') : null;
+      glow.classList.toggle('is-active', !!hit);
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      x = -800;
+      y = -800;
+      cx = -800;
+      cy = -800;
+      glow.style.transform = 'translate3d(-800px,-800px,0)';
+      glow.classList.remove('is-active');
+    });
   }
 
   if (document.readyState === 'loading') {
