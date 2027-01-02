@@ -43,7 +43,7 @@ python3 -m http.server 8000
 - **配色方案**：墨底 `#10151F` + 鼠尾草 `#A9CDB8` + 松针 `#123B36`，浅色为暖纸 `#F8F5F1`；双主题均通过 WCAG AA 对比度校验。
 - **细节与动效**（参考 wodniack.dev、vanguart.com、Aceternity UI、React Bits 等公开作品的手法，纯原生实现，无框架无外链）：
   - 逐字标题入场、离屏元素轻入场、细滚动进度线
-  - 指针聚光与跟随细环（仅精准指针设备）
+  - 平滑滚轮 + 鼠标背后跟随光晕（仅精准指针设备）
   - 主题切换圆形扩散 + 跨页原生 View Transitions
   - 连续曲线圆角（`corner-shape: squircle`，旧浏览器平滑回退）
   - 全面尊重 `prefers-reduced-motion: reduce`

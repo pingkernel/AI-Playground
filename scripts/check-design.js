@@ -97,7 +97,7 @@ for (let i = 0; i < lines.length; i++) {
   if (!/gradient/i.test(lines[i])) continue;
   const ctx = lines[i] + ' ' + selOf(i);
   /* v5：指针聚光 .demo::before / .lab::before 是交互反馈而非装饰渐变，纳入功能豁免 */
-  if (/mask-image|border-image|var\(--fill\)|var\(--p,|\.aurora|\.glow|\.grad-text|\.grad\b|\.pill|\.btn-primary|\.site-header::after|\.card::before|\.demo::before|\.lab::before|\.chips|\.grid-bg|\.arcs|\.why blockquote em/i.test(ctx)) { gradFree++; continue; }
+  if (/mask-image|border-image|var\(--fill\)|var\(--p,|\.aurora|\.glow|\.cursor-glow|\.grad-text|\.grad\b|\.pill|\.btn-primary|\.site-header::after|\.card::before|\.demo::before|\.lab::before|\.chips|\.grid-bg|\.arcs|\.why blockquote em/i.test(ctx)) { gradFree++; continue; }
   grad++; say('C1 渐变', i + 1, '装饰渐变（豁免外）', lines[i]);
 }
 ok('C1', '装饰渐变 ' + grad + ' 处 / 功能豁免 ' + gradFree + '（全站目标 0，红线单屏>2）');

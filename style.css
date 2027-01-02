@@ -466,6 +466,10 @@ body::after {
   animation-delay: calc(var(--i) * 60ms + 80ms);
 }
 
+.ht-gap {
+  margin-left: 0.12em;
+}
+
 @keyframes ht-up {
   from {
     transform: translateY(112%);
@@ -1279,30 +1283,35 @@ body::after {
   pointer-events: none;
 }
 
-.cursor-ring {
+/* 跟随光晕：落在内容背后，不挡文字；只用 transform 移动 */
+.cursor-glow {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 90;
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
+  z-index: 0;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s var(--ease), width 0.2s var(--ease), height 0.2s var(--ease), margin 0.2s var(--ease), background-color 0.2s var(--ease);
+  opacity: 0.95;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 28%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 42%,
+    transparent 72%
+  );
+  filter: blur(20px);
+  transition: scale 0.3s var(--ease);
+  will-change: transform;
 }
 
-.cursor-ring.is-on {
-  opacity: 1;
+.cursor-glow.is-active {
+  scale: 1.25;
 }
 
-.cursor-ring.is-active {
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+[data-theme="light"] .cursor-glow {
+  opacity: 0.6;
 }
 
 /* ---------- ⑪ 滚动入场（JS 开启 has-reveal 后才隐藏，防止无 JS / 首屏跳动） ---------- */
@@ -2175,7 +2184,7 @@ html.has-reveal [data-reveal].is-in {
     transition: none;
   }
 
-  .cursor-ring {
+  .cursor-glow {
     display: none;
   }
 }

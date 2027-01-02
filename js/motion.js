@@ -51,6 +51,62 @@
     offscreen.forEach((el) => io.observe(el));
   }
 
+  /* 2b · 滚轮惯性：只接管桌面像素滚轮；锚点、键盘、缩放、触摸全保留原生 */
+  function initSmoothScroll() {
+    if (reduced || !finePointer) return;
+    const root = document.documentElement;
+    let target = window.scrollY;
+    let current = target;
+    let raf = 0;
+    let active = false;
+
+    function step() {
+      const diff = target - current;
+      if (Math.abs(diff) < 0.4) {
+        current = target;
+        window.scrollTo(0, current);
+        raf = 0;
+        active = false;
+        root.style.scrollBehavior = '';
+        return;
+      }
+      current += diff * 0.12;
+      window.scrollTo(0, current);
+      raf = requestAnimationFrame(step);
+    }
+
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.deltaMode !== 0) return;
+      const max = Math.max(0, root.scrollHeight - window.innerHeight);
+      if (max <= 0) return;
+      e.preventDefault();
+      if (!active) {
+        target = window.scrollY;
+        current = target;
+        active = true;
+        root.style.scrollBehavior = 'auto'; // 关掉 CSS smooth，避免双层缓动
+      }
+      target = Math.min(max, Math.max(0, target + e.deltaY * 0.9));
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: false });
+
+    document.addEventListener('click', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!link) return;
+      active = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      root.style.scrollBehavior = '';
+    });
+
+    window.addEventListener('scroll', () => {
+      if (!active) {
+        target = window.scrollY;
+        current = target;
+      }
+    }, { passive: true });
+  }
+
   /* 3 · 指针聚光：只更新 CSS 变量，不做重排 */
   function initSpotlight() {
     if (reduced || !finePointer) return;
@@ -63,41 +119,48 @@
     }, { passive: true });
   }
 
-  /* 4 · 细指针环：只看不抢焦点，交互元素上放大 */
-  function initCursorRing() {
+  /* 4 · 跟随光晕：落在内容背后，交互元素上放大 */
+  function initCursorGlow() {
     if (reduced || !finePointer) return;
-    const ring = document.createElement('div');
-    ring.className = 'cursor-ring';
-    ring.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(ring);
+    const glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    glow.style.transform = 'translate3d(-600px,-600px,0)';
+    document.body.appendChild(glow);
 
-    let x = -100;
-    let y = -100;
-    let cx = -100;
-    let cy = -100;
+    let x = -600;
+    let y = -600;
+    let cx = x;
+    let cy = y;
     let raf = 0;
 
     function frame() {
-      cx += (x - cx) * 0.28;
-      cy += (y - cy) * 0.28;
-      ring.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
-      raf = Math.abs(x - cx) > 0.3 || Math.abs(y - cy) > 0.3 ? requestAnimationFrame(frame) : 0;
+      cx += (x - cx) * 0.14;
+      cy += (y - cy) * 0.14;
+      glow.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      raf = Math.abs(x - cx) > 0.4 || Math.abs(y - cy) > 0.4 ? requestAnimationFrame(frame) : 0;
     }
 
     window.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
       x = e.clientX;
       y = e.clientY;
-      ring.classList.add('is-on');
+      glow.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
       if (!raf) raf = requestAnimationFrame(frame);
     }, { passive: true });
 
     document.addEventListener('pointerover', (e) => {
-      const hit = e.target && e.target.closest ? e.target.closest('a, button, .tok') : null;
-      ring.classList.toggle('is-active', !!hit);
+      const hit = e.target && e.target.closest ? e.target.closest('a, button, .lab, .tok') : null;
+      glow.classList.toggle('is-active', !!hit);
     }, { passive: true });
 
-    document.addEventListener('mouseleave', () => ring.classList.remove('is-on'));
+    document.addEventListener('mouseleave', () => {
+      x = -600;
+      y = -600;
+      cx = -600;
+      cy = -600;
+      glow.style.transform = 'translate3d(-600px,-600px,0)';
+    });
   }
 
   /* 5 · 计数器轻跳 + token 错峰 */
@@ -125,9 +188,10 @@
 
   function boot() {
     initProgress();
+    initSmoothScroll();
     initReveal();
     initSpotlight();
-    initCursorRing();
+    initCursorGlow();
     initFeedback();
   }
 
