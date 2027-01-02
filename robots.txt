@@ -1,0 +1,5 @@
+# 用途：搜索引擎爬虫规则（全站允许抓取）并声明 sitemap 位置；部署到 GitHub Pages 子路径后生效，线上地址 https://1231234567812.github.io/AI-Playground/robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://1231234567812.github.io/AI-Playground/sitemap.xml

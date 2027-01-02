@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="实验 03 · 注意力：点住一个词，看 AI 的目光落在句子里哪几个词上——线越粗，看得越用力。（教学模拟，手工权重）" />
     <title>03 · 注意力 — AI 拆解实验室</title>
+    <!-- v4：站点 favicon（assets/favicon.svg 由实现波生成，此处只放引用） -->
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <!-- v4 双主题：防 FOUC 主题早置，须在样式表之前（经典同步脚本，勿加 defer/module） -->
+    <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../style.css" />
   </head>
   <body>
@@ -12,6 +16,16 @@
     <header class="site-header">
       <a class="nav-link" href="../index.html">← 返回首页</a>
       <span class="badge badge--sim">教学模拟 · 手工权重</span>
+      <!-- v4 双主题：主题切换按钮，样式归 style.css .theme-toggle；点击委托在 js/theme.js，页面脚本无需处理 -->
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换深浅色主题">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+        </svg>
+      </button>
     </header>
 
     <main>

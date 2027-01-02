@@ -3,16 +3,22 @@
  * 切分规则在 js/tokenizer.js（与 scripts/verify-data.py 的复刻同步）；
  * 页面上的可见标注由 HTML 负责。
  */
-import { splitTokens, tokenColorIndex } from './js/tokenizer.js';
+import { splitTokens, tokenColorIndex, countWords } from './js/tokenizer.js';
 
 (function () {
   'use strict';
 
   const DEBOUNCE_MS = 120; // 连续打字压一压，避免每敲一键就重建一遍 DOM
 
-  const input = document.getElementById('hero-input');
-  const strip = document.getElementById('hero-tokens');
+  const input = document.getElementById('demo-input');
+  const strip = document.getElementById('demo-tokens');
   if (!input || !strip) return; // 防御式：缺关键元素就静默退出，不在别的页面报错
+
+  // v4 演示卡计数器：缺一个只少一项显示，不拖垮演示本体
+  const cTok = document.getElementById('c-tok');
+  const cChr = document.getElementById('c-chr');
+  const cWrd = document.getElementById('c-wrd');
+  const initialHintHTML = strip.innerHTML; // v4 提示语是带样式的 .demo-hint，快照留待清空时原样恢复
 
   /* ── 渲染 ── */
 
@@ -24,8 +30,11 @@ import { splitTokens, tokenColorIndex } from './js/tokenizer.js';
   function render(chunks) {
     const frag = document.createDocumentFragment();
     if (chunks.length === 0) {
-      // 空输入：恢复 HTML 的初始提示（纯文本、不带 .tok、不 aria-hidden，读屏可读）
-      frag.appendChild(document.createTextNode('在上面打一句话试试'));
+      // 空输入：原样恢复 HTML 的初始提示（v4 为 .demo-hint span）；
+      // 只有页面自身的静态标记才走 innerHTML，用户输入一律 textContent
+      const hintBox = document.createElement('div');
+      hintBox.innerHTML = initialHintHTML;
+      while (hintBox.firstChild) frag.appendChild(hintBox.firstChild);
     }
     chunks.forEach(function (chunk, i) {
       const tok = document.createElement('span');
@@ -38,6 +47,10 @@ import { splitTokens, tokenColorIndex } from './js/tokenizer.js';
     while (strip.firstChild && strip.firstChild !== summary) strip.removeChild(strip.firstChild);
     strip.insertBefore(frag, summary);
     summary.textContent = '已切成 ' + chunks.length + ' 块';
+    // 计数器与渲染同管线更新：清空时三项天然归 0
+    if (cTok) cTok.textContent = String(chunks.length); // 彩块数（space 块渲染前已被滤掉）
+    if (cChr) cChr.textContent = String(input.value.length);
+    if (cWrd) cWrd.textContent = String(countWords(input.value));
   }
 
   function update() {
@@ -84,33 +97,17 @@ import { splitTokens, tokenColorIndex } from './js/tokenizer.js';
     if (card) card.classList.remove('is-focused');
   });
 
-  // 预设例句：样式由 CSS 的 .demo-presets/.demo-chip 负责，这里只造 DOM
-  function initPresets() {
-    const box = input.closest('.hero-demo');
-    if (!box) return; // 防御式：容器不在就跳过预设，不影响主功能
-    // 家庭 emoji 用转义写死（男+ZWJ+女+ZWJ+女），避免复制粘贴弄丢不可见的 ZWJ
-    const family = '\u{1F468}\u200D\u{1F469}\u200D\u{1F467} 会切成几块？';
-    const group = document.createElement('div');
-    group.className = 'demo-presets';
-    group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', '预设例句');
-    ['你好 world，AI！', '人工智能正在改变世界', family].forEach(function (text) {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'demo-chip';
-      chip.textContent = text;
-      chip.addEventListener('click', function () {
-        input.value = text;
-        update(); // 程序填值不触发 input 事件，直接渲染，不受 composing 门闸影响
-      });
-      group.appendChild(chip);
+  // 预设 chip：v4 首页已不内置，改为只绑定页面上真实存在的 .demo-chip[data-preset]，
+  // 一枚都没有就静默跳过；不再往新设计里注入旧组件
+  [...document.querySelectorAll('.demo-chip[data-preset]')].forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      input.value = chip.dataset.preset || '';
+      update(); // 程序填值不触发 input 事件，直接渲染，不受 composing 门闸影响
     });
-    box.insertBefore(group, strip.nextSibling); // 放在 token 条之后
-  }
+  });
 
   function initDemo() {
     if (!input.value) input.value = '你好 world，AI！'; // 首屏默认演示，条带别空着
-    initPresets();
     update();
   }
 

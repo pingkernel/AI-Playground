@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 用途：站点地图，向搜索引擎声明 4 个公开页面；部署到 GitHub Pages 子路径后生效，loc 必须保持含 /AI-Playground/ 的绝对 URL -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://1231234567812.github.io/AI-Playground/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://1231234567812.github.io/AI-Playground/experiments/token.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://1231234567812.github.io/AI-Playground/experiments/temperature.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://1231234567812.github.io/AI-Playground/experiments/attention.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+</urlset>

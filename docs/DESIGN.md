@@ -21,42 +21,52 @@
 
 ## 2. 色彩 tokens
 
+> **本节为 v4 生效版(双主题),v3 单主题值作废。** token 更名:`--surface`→`--card`、`--border`→`--line`(全文旧名按此替换理解);未重列的 v3 token(`--surface-2`、`--blue-tint`、`--heat-1..6`、`--shadow-*`、`--accent-hover` / `--overlay-soft` / `--header-bg`)迁移以 v4 实现为准,未裁决项不在此虚构。
+
 ```css
-:root {
-  --bg:            #0B1020;                 /* 页面背景 */
-  --surface:       #131A2E;                 /* 卡片、输入框、代码块底 */
-  --surface-2:     #1B2440;                 /* (v3) 卡内嵌块、浮层 */
-  --border:        rgba(148,170,255,0.10);  /* (v3) 分隔线、卡片描边(蓝调) */
-  --border-strong: rgba(255,255,255,0.35);  /* 次按钮、输入框描边 */
-  --text:          #E9EEF8;                 /* (v3) 正文、标题 */
-  --text-2:        #B7C3DA;                 /* (v3) 次级文字、说明、页脚 */
-  --text-3:        #8FA0BD;                 /* (v3) 弱文/标签专用 */
-  --accent:        #4C8DFF;                 /* 蓝:链接、focus、主按钮底 */
-  --accent-2:      #FF5C35;                 /* 橙:重点 CTA、数字高亮、警示 */
-  --blue-tint:     rgba(76,141,255,0.08);   /* (v3) 强调色大面积铺底用 tint */
-  --accent-ink:    #0B1020;                 /* 彩底上的深色文字 */
+:root { /* dark(默认) */
+  --bg:#06080F;   --card:rgba(255,255,255,.035);  --line:rgba(255,255,255,.08);
+  --text:#EEF2FA; --text-2:#A9B5CC;               --text-3:#76839E;
+  --accent:#4C8DFF; --accent-2:#FF5C35; --gold:#FFB454; --accent-ink:#0B0F1C;
+  --border-strong:rgba(255,255,255,.16);
+  --glow-opacity:.42;  /* 光晕层不透明度(§10) */
+  --tex-op:.10;        /* 噪点/纹理层不透明度(§10) */
+}
+[data-theme="light"] {
+  --bg:#F7F8FC;   --card:#FFFFFF;                 --line:rgba(20,30,60,.10);
+  --text:#141828; --text-2:#4E5A73;               --text-3:#5E6A84;
+  --accent:#2E63E7; --accent-2:#D2370E; --gold:#8F5A06; --accent-ink:#FFFFFF;
+  --border-strong:rgba(20,30,60,.18);
+  --glow-opacity:.20;  --tex-op:.06;
 }
 ```
 
-| Token | 值 | 用途 |
-|---|---|---|
-| `--bg` | `#0B1020` | 页面底色 |
-| `--surface` | `#131A2E` | 卡片/输入框/代码块等二级面 |
-| `--surface-2` | `#1B2440` | 卡内嵌块/浮层(v3 新增) |
-| `--border` | `rgba(148,170,255,0.10)` | 分隔线、卡片描边、header/页脚边线(v3 调整) |
-| `--border-strong` | `rgba(255,255,255,0.35)` | 次按钮、输入框描边 |
-| `--text` | `#E9EEF8` | 正文、标题(v3 调整) |
-| `--text-2` | `#B7C3DA` | 说明文字、标签、页脚(v3 调整) |
-| `--text-3` | `#8FA0BD` | 弱文/标签专用(v3 新增) |
-| `--accent` | `#4C8DFF` | 链接、focus 环、主按钮底、交互高亮 |
-| `--accent-2` | `#FF5C35` | 重点 CTA、关键数字、警示 |
-| `--blue-tint` | `rgba(76,141,255,0.08)` | 强调色大面积铺底(v3 新增) |
-| `--accent-ink` | `#0B1020` | 蓝/橙底上的按钮文字 |
+| Token | dark(`:root`) | light(`[data-theme=light]`) | 用途 |
+|---|---|---|---|
+| `--bg` | `#06080F` | `#F7F8FC` | 页面底色 |
+| `--card` | `rgba(255,255,255,.035)` | `#FFFFFF` | 卡片/输入框/代码块面(原 `--surface`) |
+| `--line` | `rgba(255,255,255,.08)` | `rgba(20,30,60,.10)` | 分隔线、细描边(原 `--border`) |
+| `--border-strong` | `rgba(255,255,255,.16)` | `rgba(20,30,60,.18)` | 次按钮、输入框描边 |
+| `--text` | `#EEF2FA` | `#141828` | 正文、标题 |
+| `--text-2` | `#A9B5CC` | `#4E5A73` | 次级文字、说明、页脚 |
+| `--text-3` | `#76839E` | `#5E6A84` | 弱文/标签专用 |
+| `--accent` | `#4C8DFF` | `#2E63E7` | 蓝:链接、focus、主按钮底 |
+| `--accent-2` | `#FF5C35` | `#D2370E` | 橙:重点 CTA、数字高亮、警示 |
+| `--gold` | `#FFB454` | `#8F5A06` | (v4 新增)金色强调 |
+| `--accent-ink` | `#0B0F1C` | `#FFFFFF` | 彩底上的文字 |
+| `--glow-opacity` | `.42` | `.20` | (v4 新增)光晕层不透明度(§10) |
+| `--tex-op` | `.10` | `.06` | (v4 新增)噪点/纹理层不透明度(§10) |
 
-**v3 标记**:带 (v3) 的行为 raider-method 采纳调整/新增(裁决细节见 §9),实现见 style.css v3 波。
-**对比度实测**(WCAG 相对亮度法,python 实算 v3 值):`--text` 对 surface ≈14.9:1、对 bg ≈16.3:1;`--text-2`/`--surface` ≈9.7:1;`--text-3`/`--surface` ≈6.5:1;`--accent`/`--bg` ≈5.9:1;`--accent-2`/`--bg` ≈6.2:1;`--accent-ink`/`--accent` ≈5.9:1;`--accent-ink`/`--accent-2` ≈6.2:1 —— 全部 ≥4.5:1。
-**禁止组合**:彩底配白字(蓝底 ≈3.2:1、橙底 ≈3.1:1,仅限 ≥24px 粗体);`--text-2` 用于正文长段落。
-**描边注记 [实测]**:`--border-strong` 28% 白对 bg ≈2.5:1,不达 WCAG 1.4.11 的 3:1;0.35 对 bg / surface 实测均 ≈3.2:1,达标。
+### 2.1 主题机制
+
+- **切换**:`<html data-theme="dark|light">` 属性驱动;组件只写 token,零主题分支。
+- **持久**:localStorage 键 **`gz-theme`**;首访无存储时读 `prefers-color-scheme` 初始化。
+- **防 FOUC**:`js/theme.js` 四页共享,置于 `<head>` 最早执行,渲染前定 `data-theme`。
+- **对比度**:亮色文字按 ≥4.5:1 目标选值(v4 亮色三值已重定稿,实算见下;`--accent-2` 白字余量 ⚠ 见下)。
+
+**对比度实算**(python,WCAG 亮度法,文字色对 `--bg`):dark `--text` ≈17.8:1、`--text-2` ≈9.7:1、`--text-3` ≈5.3:1、`--gold` ≈11.4:1;light `--text` ≈16.6:1、`--text-2` ≈6.5:1、`--text-3`(#5E6A84)≈5.1:1、`--gold`(#8F5A06)≈5.5:1 —— 全部 ≥4.5:1。
+**彩底配字实算**:dark `--accent-ink` 对 `--accent` ≈6.0:1、对 `--accent-2` ≈6.2:1,达标,dark 彩底禁配白字(≈3.1-3.2:1);light `--accent-ink`(#FFF)对 `--accent`(#2E63E7)≈5.2:1 达标、对 `--accent-2`(#D2370E)≈4.9:1 过线但余量 0.39<0.5 —— **⚠ light `--accent-2` 仅用于渐变底/边框/大字,勿作小号正文文字色**(该色作文字色对 `--bg` ≈4.6:1 达标);需要更稳用 `#CC3305`(白字 ≈5.2:1)。
+> 注:v4 亮色三值(text-3 / gold / accent-2)经 node WCAG 实算定稿,2027-01-02。
 
 ## 3. 字体与字号阶梯
 
@@ -463,6 +473,8 @@ HTML 实现(COPY-FINAL v1.3 已落齐的两层制):胶囊入 sticky header,长�
 | fade-up | 内容入场 | `fx-rise` `.6s cubic-bezier(.16,1,.3,1) both`;stagger .1s(`.d2` / `.d3`);入场类挂 4 处:.hero-badge / h1 / .hero-sub / .hero-actions |
 
 keyframes 一律 `fx-` 前缀:`fx-drift`(translate ±6%)、`fx-breathe`(scale 1→1.25)、`fx-rise`(opacity + translateY 16px)、`fx-spin`(rotate 360°)。
+
+**v4 修订**:极光带升级 6 色(`#1200D8` / `#FF5C35` / `#D3DD92` / `#59824F` / `#4C8DFF` / `#99C2FF`),光晕 6 层径向堆,实现照 `docs/FX-DUB.md`;6 色为 hero 区专属特许调色板(豁免 §1-2 双色分工),组件层仍蓝橙。
 
 ### 10.2 否决项(理由存档)
 

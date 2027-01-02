@@ -80,7 +80,27 @@ style.css experiments 分区 ──→ 三页渲染（批 A 定基础组件，B/
 **命名漂移裁决**：`.range` 类名漂移已裁决——style.css 将落 `.slider, .range` 并组选择器（impl-css 在途），DESIGN §8.1 与现有 HTML 无需再改。
 **唯一剩余阻塞**：docs/DATA-attention.md（例句+矩阵+head 说明+头部公式）落盘后批 C 才启动。
 
-## 5) 验收门
+## 5) v4 视觉重构波（进行中）
+
+- **背景**：维护者拍板 dub.co 风格 + 双主题；规范见 docs/FX-DUB.md 与 DESIGN.md v4 令牌表；视觉基准 preview/index.html。
+
+| 文件 | Owner | 内容 |
+|---|---|---|
+| `style.css` | impl-css | v4 令牌 + 特效 + bento + 双主题 |
+| `index.html` | impl-html | 样品结构移植；**演示卡契约不变** |
+| `js/theme.js` | impl-html | 新建（主题切换） |
+| `experiments/` 三页 | impl-exp-html | 主题切换 + favicon 引用接入 |
+| `assets/favicon.svg` | favicon-svg | 新建 |
+| `scripts/check-design.js` | reviewer-design | v4 白名单 |
+| `scripts/check-contrast.js` | qa-contrast | 双主题断言 |
+| `docs/DESIGN.md` | design-tokens | v4 令牌表 |
+| `docs/COPY-FINAL.md` §7.5 | copy-zh | v4 文案补录 |
+| 本节（EXPERIMENTS-PLAN §5） | scout | 排期登记 |
+
+- **验收门**：三道既有门禁 + 双主题对比度断言 + ID 契约核对 + 维护者目验。
+- **边界**：页面 JS（tokenizer.js / token.js / temperature.js / attention.js / script.js）与数据文件（DATA-*.md）本波**零改动**。
+
+## 6) 验收门
 
 - 统一引用 **docs/QA-CHECKLIST.md**（待建，QA 波产出后为唯一验收标准）。
 - 未建前的临时门 [实测推断]：① DESIGN.md §7 全项（对比度 4.5:1、focus-visible、44px 触达、prefers-reduced-motion、label/alt）；② 各页规格 §边界态逐条可演示；③ 首页回归：中文/英文/标点切分与改造前逐条一致 + ZWJ 序列成单块；④ 三档徽章词汇全站一致、教学模拟声明每页可见。

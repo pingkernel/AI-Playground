@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 构图:等距立方体被水平拆成两半(上盖蓝 #4C8DFF / 下座橙 #FF5C35),缝隙中漂着 2 块菱形碎屑 + 1 个圆点 -->
+  <g fill="#4C8DFF">
+    <path d="M32 7 L52 18 L32 29 L12 18 Z"/>
+    <path d="M12 18 L32 29 L32 40 L12 29 Z" opacity=".55"/>
+    <path d="M52 18 L32 29 L32 40 L52 29 Z" opacity=".75"/>
+    <rect x="9.8" y="29.8" width="4.4" height="4.4" transform="rotate(45 12 32)"/>
+  </g>
+  <g fill="#FF5C35">
+    <path d="M12 35 L32 46 L32 57 L12 46 Z" opacity=".6"/>
+    <path d="M52 35 L32 46 L32 57 L52 46 Z" opacity=".8"/>
+    <rect x="49.8" y="29.8" width="4.4" height="4.4" transform="rotate(45 52 32)"/>
+  </g>
+  <circle cx="32" cy="43" r="2.5" fill="#4C8DFF" opacity=".9"/>
+</svg>
