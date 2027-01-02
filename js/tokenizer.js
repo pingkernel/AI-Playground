@@ -102,7 +102,12 @@ export function attachTokenDemo(options) {
   // 契约 v1.1：条带不再自带 aria-live（重建子节点会让读屏全量重播），
   // 播报语义收敛到末尾常驻摘要节点；摘要在提示语捕获之后才挂载
   stripEl.removeAttribute('aria-live');
-  const initialHint = stripEl.textContent; // emptyHint 必须先于摘要节点捕获（兼容两页不同提示语）
+  // 克隆初始子节点（保留如首页 .demo-hint span 的样式标记），必须在摘要节点挂载前捕获；
+  // 缺 childNodes 时回退到 textContent（兼容极简 DOM 桩）
+  const initialHintNodes = stripEl.childNodes && stripEl.childNodes.length > 0
+    ? Array.from(stripEl.childNodes, function (n) { return n.cloneNode(true); })
+    : null;
+  const initialHintText = stripEl.textContent;
   const summary = document.createElement('span');
   summary.className = 'visually-hidden'; // 视觉隐藏样式归 CSS
   summary.setAttribute('aria-live', 'polite'); // 「已切成 N 块」的唯一播报出口
@@ -115,7 +120,11 @@ export function attachTokenDemo(options) {
     const frag = document.createDocumentFragment();
     let colorI = 0;
     if (visible.length === 0) {
-      frag.appendChild(document.createTextNode(initialHint)); // 空输入回落提示语
+      if (initialHintNodes) {
+        initialHintNodes.forEach(function (n) { frag.appendChild(n.cloneNode(true)); });
+      } else {
+        frag.appendChild(document.createTextNode(initialHintText));
+      }
     } else if (!overLimit) {
       visible.forEach(function (b) {
         const tok = document.createElement('span');
