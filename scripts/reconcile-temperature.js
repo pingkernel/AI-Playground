@@ -43,10 +43,10 @@ function loadExpected() {
   }
 }
 
-/** softmax(logits/T)×100，先减 max 再除以 T（与 js/math.js 同式），确保最大指数为 0 防上溢。 */
+/** softmax(logits/T)×100，先减 max 再 exp：低温下 logits/T 可达 ±20+，直接 exp 必上溢成 Infinity（与 temperature.js 同式）。 */
 function softmaxPct(logits, t) {
   const m = Math.max(...logits);
-  const e = logits.map((l) => Math.exp((l - m) / t));
+  const e = logits.map((l) => Math.exp(l / t - m));
   const s = e.reduce((a, b) => a + b, 0);
   return e.map((v) => (v / s) * 100);
 }

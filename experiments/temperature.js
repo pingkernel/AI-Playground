@@ -13,8 +13,6 @@
  * → 跑文档末尾的重新生成命令 → 用输出整块替换下方数据块。禁止手抄数值。
  */
 
-import { clampNumber, softmax } from '../js/math.js';
-
 // [SCENES BEGIN] —— 机器生成，逐字同步自 docs/DATA-temperature.md「JS 常量同步清单」（勿手改）
 const SCENES = [
   { prompt: "今天天气真___", candidates: [
@@ -77,15 +75,19 @@ const SCENES = [
 
   var currentScene = 1; // 初始场景 1，与 HTML 里 #scene-1 的 aria-pressed="true" 对齐
 
-  /** softmax(logits/T)×100（数值稳定实现见 js/math.js）。 */
+  /** softmax(logits/T)×100。先减 max 再 exp：logits/T 在低温下可达 ±20+，直接 exp 必上溢成 Infinity。 */
   function softmaxPct(logits, T) {
-    return softmax(logits, T).map((p) => p * 100);
+    var m = Math.max.apply(null, logits);
+    var e = logits.map(function (l) { return Math.exp(l / T - m); });
+    var sum = e.reduce(function (a, b) { return a + b; }, 0);
+    return e.map(function (v) { return v / sum * 100; });
   }
 
   /** 一帧更新：读 T → 气泡 / .hot / 条宽 / 百分比 / top-1 全部对齐同一份概率，不留中间态。 */
   function update() {
     // 滑块 min=0（防 0/0 除零档位）+ 这里钳 [0.05, 2.5]：超界与 NaN 都兜底成合法温度
-    const T = clampNumber(slider.value, 0.05, 2.5, 1.0);
+    var raw = parseFloat(slider.value);
+    var T = Math.min(2.5, Math.max(0.05, isNaN(raw) ? 1.0 : raw));
     tempValue.textContent = T.toFixed(1); // aria-hidden 气泡，纯视觉反馈
     demo.classList.toggle('hot', T >= 1.5); // ≥1.5 整卡进入「放飞自我」视觉段
 

@@ -71,7 +71,9 @@
             <svg id="arc-svg" class="arc-svg" aria-hidden="true"></svg>
           </div>
 
-          <p class="demo-note">点任意一个词看连线，线越粗权重越高。</p>
+          <p class="demo-note">点住任意一个词，看它的目光落在哪几个词上，线越粗，看得越用力。</p>
+          <!-- 实现波新增，待 lead 归档：移动端无 hover，点击固定提示 -->
+          <p class="interaction-hint">手机上点一下词，就能把它的视线固定住。</p>
         </article>
       </section>
 
@@ -81,7 +83,9 @@
       <!-- 区 5 · 热力图卡（下视图） -->
       <section class="heatmap" aria-label="热力图视图">
         <article class="card">
-          <p class="demo-note">每行表示这个词在看谁，颜色越深权重越高。</p>
+          <!-- 文案来源：COPY §4 徽章档位说明 -->
+          <p class="demo-note">本页所有注意力权重均为演示数据——颜色和连线只为看清原理，不是实时算出来的。</p>
+          <p class="demo-note">每一行是「这个词在看谁」，颜色越深看得越专注；竖着看，还能发现谁被大家盯着。</p>
 
           <div class="scroll-x" tabindex="0" role="region" aria-label="注意力热力表，左右滚动查看">
             <!-- 批 C：由 attention.js 按 DATA-attention 矩阵重建 N×N 行列；
@@ -162,8 +166,8 @@
       <p class="footer-note">所有计算都在你的浏览器里完成，不发送任何数据。</p>
     </footer>
 
-    <!-- 页面私有样式归 style.css experiments 分区 -->
-    <script type="module" src="../js/motion.js"></script>
+    <!-- 页面私有，样式归 style.css experiments 分区：page-intro / conclusion / metaphor / metaphor-title / metaphor-text / playground / sim-note / scene-picker / tok-line / tok / arc-wrap / arc-svg / demo-note / interaction-hint / swap-note / view-divider / heatmap / heat-table / heat-cell / heat-badge / attn-temp / slider-block / slider-head / slider-label / slider-value / slider-tags / slider-tag / math / math-steps -->
+    <!-- attention.js 待批 C：读 DATA-attention 矩阵渲染连线与热力图（场景切换/三态词块/温度重算/弹层开合） -->
     <script type="module" src="./attention.js"></script>
   </body>
 </html>
