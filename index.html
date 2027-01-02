@@ -71,19 +71,19 @@
     <main class="wrap">
       <section class="hero">
         <h1 class="rise d1">
-          把 AI <span class="grad">拆开</span>，<br />看看里面
+          把 AI <span class="grad">拆开</span>看
         </h1>
         <p class="hero-sub rise d2">
-          一个给普通人的 AI 小实验站：玩一玩、猜一猜，<br />亲眼看它是怎么想、怎么错的。
+          三个纯浏览器小实验：Token 切分、温度调节、注意力连线。
         </p>
         <div class="cta rise d3">
-          <a class="btn btn-primary" href="#experiments">开始第一个实验</a>
+          <a class="btn btn-primary" href="#experiments">开始实验</a>
           <a
             class="btn btn-ghost"
             href="https://github.com/1231234567812/AI-Playground"
             target="_blank"
             rel="noreferrer"
-            >看 GitHub 源码</a
+            >GitHub 源码</a
           >
         </div>
 
@@ -94,144 +94,107 @@
           aria-label="token 切分现场演示"
         >
           <div class="demo-head">
-            <b>现场试一下</b><span>教学模拟切分，非真实 tokenizer</span>
+            <b>① 你打一句话</b>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <b>② 自动切成小块</b>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <b>③ AI 只读这些块</b>
           </div>
           <input
             id="demo-input"
             type="text"
             maxlength="40"
-            placeholder="打一句话，看它被切成彩色小块……"
+            placeholder="在这里打一句话，比如：今天吃什么？"
             aria-label="输入一句话，看 token 切分演示"
           />
+          <div class="demo-presets hero-presets" role="group" aria-label="快捷示例">
+            <button type="button" class="demo-chip" data-preset="画蛇添足">试试：画蛇添足</button>
+            <button type="button" class="demo-chip" data-preset="你好 world，AI！">试试：你好 world，AI！</button>
+            <button type="button" class="demo-chip" data-preset="😀🤖🍜">试试：😀🤖🍜</button>
+            <button type="button" class="demo-chip" data-preset="用Python写代码">试试：用Python写代码</button>
+          </div>
           <div id="demo-tokens" class="token-strip" aria-live="polite">
             <span class="demo-hint">在上面打一句话试试</span>
           </div>
           <div class="demo-meta">
-            <span>彩块 <b id="c-tok">0</b></span
-            ><span>字符 <b id="c-chr">0</b></span
-            ><span>词 <b id="c-wrd">0</b></span>
-            <span class="demo-meta-tail">块数多半和你数的字数对不上</span>
+            <span>被切成了 <b id="c-tok">0</b> 块</span
+            ><span>你看到 <b id="c-chr">0</b> 个字符</span
+            ><span>约 <b id="c-wrd">0</b> 个词</span>
+            <span class="demo-meta-tail">模拟切分，非真实模型</span>
           </div>
         </div>
       </section>
 
       <section id="experiments" class="cards" style="scroll-margin-top: 80px">
         <div class="sec-head">
-          <h2>三个小实验</h2>
-          <p>每个都能亲手操作。先猜，再看结果——猜错的那一下，印象最深。</p>
+          <h2>三个实验</h2>
+          <p>点开就能玩，浏览器本地运行。</p>
         </div>
         <div class="bento">
           <a class="card c-token" href="experiments/token.html">
-            <span class="card-tag">实验 · 输入即见</span
-            ><span class="badge">可玩</span>
+            <span class="card-tag">01 · 输入即见</span>
             <h3>Token 切分</h3>
-            <div class="card-visual">
-              <div class="chips" aria-hidden="true">
-                <i></i><i></i><i></i><i></i><i></i><i></i>
+            <div class="card-visual visual-token" aria-hidden="true">
+              <div class="mini-split">
+                <span class="ms-piece p1">今天<small>#1042</small></span>
+                <span class="ms-piece p2">天气<small>#2891</small></span>
+                <span class="ms-piece p3">真好<small>#5108</small></span>
               </div>
             </div>
             <p>
-              你以为 AI
-              认字？它其实是先把你的话切成小碎块再认的。打一句话进去，看看被切成了哪几块、哪一块最出乎你意料。
+              AI 看不懂一整句话，它会先拿剪刀把句子剪成小块，再给每块编个号。
             </p>
-            <span class="card-cta">切一句话试试</span>
+            <span class="card-cta">打开实验</span>
           </a>
           <a class="card c-temp" href="experiments/temperature.html">
-            <span class="card-tag">实验 · 拧一个旋钮</span
-            ><span class="badge">可玩</span>
+            <span class="card-tag">02 · 调节参数</span>
             <h3>温度与随机性</h3>
-            <div class="card-visual">
-              <div class="temps" aria-hidden="true">
-                <div class="grp low">
-                  <span></span><span></span><span></span>
+            <div class="card-visual visual-temp" aria-hidden="true">
+              <div class="mini-temp">
+                <div class="mt-row">
+                  <span class="mt-name">常见词</span>
+                  <span class="mt-track"><i class="mt-bar b1"></i></span>
                 </div>
-                <div class="grp high">
-                  <span></span><span></span><span></span><span></span
-                  ><span></span><span></span>
+                <div class="mt-row">
+                  <span class="mt-name">普通词</span>
+                  <span class="mt-track"><i class="mt-bar b2"></i></span>
+                </div>
+                <div class="mt-row">
+                  <span class="mt-name">冷门词</span>
+                  <span class="mt-track"><i class="mt-bar b3"></i></span>
                 </div>
               </div>
             </div>
             <p>
-              同一个问题问两遍，回答居然不一样——秘密全在一个旋钮上。把「温度」从
-              0 拧到最高，看回答从永远最稳，一路变成放飞自我。
+              温度低，AI 永远挑最保险的词；温度调高，冷门词也有机会被抽中。
             </p>
-            <span class="card-cta">拧拧温度旋钮</span>
+            <span class="card-cta">打开实验</span>
           </a>
           <a class="card c-attn" href="experiments/attention.html">
-            <span class="card-tag">实验 · 点住一个词</span
-            ><span class="badge">可玩</span>
+            <span class="card-tag">03 · 点击查看</span>
             <h3>注意力</h3>
             <p>
-              「她」指的是谁？AI
-              也得回头在句子里找答案。点住任意一个词，看它的「目光」落在哪几个词上，线越粗，看得越用力。
+              读到「她」时，AI 会回头扫一遍整句话，找出「她」到底在说谁。
             </p>
-            <div class="card-visual">
-              <svg
-                class="arcs"
-                viewBox="0 0 640 70"
-                preserveAspectRatio="xMidYMid meet"
-                aria-hidden="true"
-              >
-                <line
-                  class="arc-weak"
-                  x1="60"
-                  y1="52"
-                  x2="250"
-                  y2="52"
-                  stroke-width="1"
-                  opacity=".7"
-                />
-                <line
-                  x1="60"
-                  y1="52"
-                  x2="330"
-                  y2="52"
-                  stroke-width="3.5"
-                  opacity=".9"
-                />
-                <line
-                  class="arc-weak"
-                  x1="180"
-                  y1="52"
-                  x2="330"
-                  y2="52"
-                  stroke-width="1.2"
-                  opacity=".5"
-                />
-                <line
-                  x1="430"
-                  y1="52"
-                  x2="330"
-                  y2="52"
-                  stroke-width="2.6"
-                  opacity=".8"
-                />
-                <line
-                  class="arc-weak"
-                  x1="560"
-                  y1="52"
-                  x2="330"
-                  y2="52"
-                  stroke-width="1.4"
-                  opacity=".45"
-                />
-                <circle class="node" cx="60" cy="52" r="6" />
-                <circle class="node" cx="180" cy="52" r="6" />
-                <circle class="node hot" cx="250" cy="52" r="7" />
-                <circle class="node" cx="330" cy="52" r="6" />
-                <circle class="node" cx="430" cy="52" r="6" />
-                <circle class="node" cx="560" cy="52" r="6" />
-              </svg>
+            <div class="card-visual visual-attn" aria-hidden="true">
+              <div class="mini-attn">
+                <svg class="mini-attn-svg" viewBox="0 0 560 54" preserveAspectRatio="xMidYMid meet">
+                  <path class="ma-arc ma-weak" d="M 392 48 Q 225 -6 58 48" />
+                  <path class="ma-arc ma-main" d="M 392 48 Q 312 0 232 48" />
+                </svg>
+                <div class="mini-attn-words">
+                  <span>小明</span>
+                  <span>把书给</span>
+                  <span class="ma-target">小红</span>
+                  <span>，因为</span>
+                  <span class="ma-source">她</span>
+                  <span>没带书</span>
+                </div>
+              </div>
             </div>
-            <span class="card-cta">看看它盯着谁</span>
+            <span class="card-cta">打开实验</span>
           </a>
         </div>
-      </section>
-
-      <section class="why">
-        <blockquote>
-          看十篇科普，不如亲手摸一次。猜错一回、再看它对一回，那个<em>「原来如此」</em>的瞬间，就是这里想给你的。
-        </blockquote>
       </section>
     </main>
 
@@ -248,11 +211,12 @@
             rel="noreferrer"
             >GitHub</a
           >
-          · 2026
+          · 2027
         </p>
       </div>
     </footer>
 
+    <script type="module" src="./js/motion.js"></script>
     <script type="module" src="./script.js"></script>
   </body>
 </html>

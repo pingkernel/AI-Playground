@@ -1,69 +1,101 @@
 # AI 拆解实验室（AI Playground）
 
-面向普通用户的中文 AI 互动科普网站。通过亲手操作实验，理解 AI 的基本原理，而不是干读理论。
+写给零基础用户的中文 AI 原理互动站。打开浏览器就能动手拆解 **Token 切分**、**温度与随机性**、**注意力机制**——不装环境、不写代码、不上传数据。
 
-AI 拆解实验室：写给零基础的中文 AI 互动科普站。把 Token、温度、注意力做成能上手拆的小实验——玩→猜→操作→理解，打开浏览器就能玩。
+**在线体验：[pingkernel.github.io/AI-Playground](https://pingkernel.github.io/AI-Playground/)**
 
-体验路径：玩 → 猜 → 操作 → 观察 → 理解 → 分享。
+![MIT License](https://img.shields.io/badge/License-MIT-387C6D?style=flat-square)
+![Static Site](https://img.shields.io/badge/Stack-HTML%20%2F%20CSS%20%2F%20Vanilla%20JS-343F56?style=flat-square)
+![No Build](https://img.shields.io/badge/Build-Zero-E9896A?style=flat-square)
 
-**在线体验：<https://1231234567812.github.io/AI-Playground/>**
+---
 
-> 项目处于早期开发阶段，页面和实验会逐步补齐。
+## 三个交互实验
 
-## 首期功能
+| 实验 | 你可以做什么 | 你能直接看到什么 |
+| --- | --- | --- |
+| **01 · Token 切分** | 输入中文、英文、数字、emoji，或点示例句；开关空格与模拟编号 | 句子被切成哪几块，为什么块数和字数常常对不上 |
+| **02 · 温度与随机性** | 拖动温度滑块（`0` → `2.5`），切换三个场景 | 候选词概率如何从「几乎只选第一个」变成「冷门词也有机会」 |
+| **03 · 注意力** | 点击或悬停句中任意词，调高/调低注意力温度，点开热力表 | 「她」指谁、两个「苹果」怎么区分，以及完整的词对权重分布 |
 
-- 项目首页
-- Token 切分实验
-- 温度与随机性实验
-- 注意力实验
+首页还内置了实时切分演示框和三个会自动播放的微型原理动画，点开网页就能先看明白再进实验页细玩。
 
-## 技术栈
-
-- HTML5、CSS3、原生 JavaScript
-- SVG
-- 无框架、无后端、无数据库、无构建步骤
-- 部署：GitHub Pages（部署中，仓库 Settings → Pages 开启后生效）
+---
 
 ## 本地运行
 
-项目是纯静态网站，没有构建步骤。注意：实验页使用 ES module（`<script type="module">`），直接双击 `index.html`（file:// 协议）会打不开或功能异常，请用本地静态服务器：
+纯静态站点，无构建步骤。实验页使用 ES Module（`<script type="module">`），请通过本地 HTTP 服务器打开（不要直接双击 `index.html`）：
 
 ```bash
+git clone https://github.com/pingkernel/AI-Playground.git
+cd AI-Playground
 python3 -m http.server 8000
 ```
 
-然后访问 <http://localhost:8000>。
+浏览器访问 `http://localhost:8000`。
 
-## 项目结构
+---
+
+## 技术与设计
+
+- **零依赖静态架构**：HTML5 + CSS3 + 原生 ES Module JavaScript + SVG，部署于 GitHub Pages。
+- **视觉与排版**：参考 [`dsh-guizang-design`](https://github.com/op7418/dsh-guizang-design) 编辑排版思路——衬线标题、清晰中文无衬线正文（`17px / 1.85`）、等宽数字与发丝细线分隔，减少冗余重卡片。
+- **配色方案**：[ColorHunt #F8F5F1 / #E9896A / #387C6D / #343F56](https://colorhunt.co/palette/f8f5f1e9896a387c6d343f56)，支持深色（墨蓝）/ 浅色（暖纸）双主题，均通过 WCAG AA 对比度校验。
+- **细节与动效**：
+  - 连续曲线圆角（`corner-shape: squircle`，老浏览器平滑回退）
+  - 主题切换圆形扩散（View Transitions API）
+  - 跨页原生过渡（`@view-transition { navigation: auto; }`）
+  - 分层滚动/指针视差、轻盈水墨拖尾与点击涟漪
+  - 全面尊重 `prefers-reduced-motion: reduce`
+
+---
+
+## 目录结构
 
 ```text
 .
-├── index.html
-├── style.css
-├── script.js
-├── docs/                   # 设计规范、调研、蓝图、文案、教学数据
-├── experiments/            # 实验页与页面脚本（token/temperature 已含 JS，attention.js 在途）
-├── scripts/                # 数据校验脚本
-├── js/                     # 共享 JS 模块
-├── README.md
-└── LICENSE
+├── index.html                    # 首页（实时演示 + 三组原理小剧场）
+├── style.css                     # 全站设计系统（双主题令牌 + Squircle + 实验页组件）
+├── script.js                     # 首页 Token 演示接线
+├── assets/
+│   └── favicon.svg               # 站点图标
+├── experiments/
+│   ├── token.html / token.js     # 实验 01：Token 切分
+│   ├── temperature.html / .js    # 实验 02：温度与随机性
+│   └── attention.html / .js      # 实验 03：注意力机制
+├── js/
+│   ├── theme.js                  # 主题防 FOUC + View Transition 圆形扩散切换
+│   ├── tokenizer.js              # 教学模拟分词核心与 attachTokenDemo 控件
+│   ├── math.js                   # 共享数值工具（数值稳定 softmax / clampNumber）
+│   └── motion.js                 # 滚动进度、分层视差、磁吸按钮、拖尾与点击涟漪
+├── scripts/                      # 自动化测试与数据对账门禁
+└── docs/                         # 设计规范、教学数据文档与验收记录
 ```
 
-## 项目文档
+---
 
-- [docs/DESIGN.md](docs/DESIGN.md) —— 设计规范：色彩/字号/间距 token 与组件最小 CSS
-- [docs/EXPERIMENTS-PLAN.md](docs/EXPERIMENTS-PLAN.md) —— 实验页实现蓝图：批次、依赖与文件所有权
-- [docs/COPY-FINAL.md](docs/COPY-FINAL.md) —— 全站文案单一事实来源
-- docs/QA-CHECKLIST.md —— 验收清单（生成中）
+## 校验与测试
 
-## 许可
+修改代码或教学数据后，可运行以下门禁（均零第三方依赖）：
 
-[MIT](LICENSE)
+```bash
+node scripts/test-tokenizer.mjs       # 分词边界与控件冒烟测试
+node scripts/check-contrast.js        # 深/浅双主题 WCAG 对比度检查
+python3 scripts/verify-data.py        # 教学数据文档结构与数学校验
+node scripts/reconcile-token.js       # Token 文档与真 JS 对账
+node scripts/reconcile-temperature.js # 温度 logits/概率对账
+node scripts/reconcile-attention.js   # 注意力矩阵逐值对账
+```
 
-## 发布素材
+---
 
-供 GitHub About 与 index.html meta 使用（lead 已裁决，2026-12-31）。
+## 数据与隐私
 
-- GitHub About（终稿）：AI 拆解实验室：写给零基础的中文 AI 互动科普站。把 Token、温度、注意力做成能上手拆的小实验——玩→猜→操作→理解，打开浏览器就能玩。
-- OG/meta description（主推，≤80 字）：AI 拆解实验室：零基础也能玩的中文 AI 科普站——把 Token、温度、注意力做成能上手拆的小实验，打开浏览器就能玩。
-- OG/meta description（备选，≤80 字）：不用写代码：玩一玩、猜一猜，亲手拆开 Token、温度与注意力，弄懂 AI 的基本原理。纯浏览器本地运行。
+- **全部计算在浏览器本地完成**，不发送任何输入，无追踪脚本，无账号体系。
+- **教学模拟声明**：本站分词规则、温度候选 logits 和注意力权重矩阵均为教学模拟数据，仅用于直观理解原理，不代表任何真实大模型的官方计算结果。
+
+---
+
+## 开源许可
+
+[MIT License](LICENSE) © 2027 ping
