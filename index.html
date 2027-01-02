@@ -93,28 +93,21 @@
           role="group"
           aria-label="token 切分现场演示"
         >
-          <div class="demo-head">
-            <b>① 你打一句话</b>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <b>② 自动切成小块</b>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <b>③ AI 只读这些块</b>
-          </div>
           <input
             id="demo-input"
             type="text"
             maxlength="40"
-            placeholder="在这里打一句话，比如：今天吃什么？"
+            placeholder="打一句话，比如：今天吃什么？"
             aria-label="输入一句话，看 token 切分演示"
           />
           <div class="demo-presets hero-presets" role="group" aria-label="快捷示例">
-            <button type="button" class="demo-chip" data-preset="画蛇添足">试试：画蛇添足</button>
-            <button type="button" class="demo-chip" data-preset="你好 world，AI！">试试：你好 world，AI！</button>
-            <button type="button" class="demo-chip" data-preset="😀🤖🍜">试试：😀🤖🍜</button>
-            <button type="button" class="demo-chip" data-preset="用Python写代码">试试：用Python写代码</button>
+            <button type="button" class="demo-chip" data-preset="画蛇添足">画蛇添足</button>
+            <button type="button" class="demo-chip" data-preset="你好 world，AI！">你好 world，AI！</button>
+            <button type="button" class="demo-chip" data-preset="😀🤖🍜">😀🤖🍜</button>
+            <button type="button" class="demo-chip" data-preset="用Python写代码">用Python写代码</button>
           </div>
           <div id="demo-tokens" class="token-strip" aria-live="polite">
-            <span class="demo-hint">在上面打一句话试试</span>
+            <span class="demo-hint">打一句话，这里会切成小块</span>
           </div>
           <div class="demo-meta">
             <span>被切成了 <b id="c-tok">0</b> 块</span

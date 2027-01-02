@@ -4,9 +4,9 @@
 
 **在线体验：[pingkernel.github.io/AI-Playground](https://pingkernel.github.io/AI-Playground/)**
 
-当前主版本：**v1.0**（2027-01-02）
+当前主版本：**v1.1**（2027-01-02）
 
-![Version](https://img.shields.io/badge/Version-1.0-A9CDB8?style=flat-square)
+![Version](https://img.shields.io/badge/Version-1.1-A9CDB8?style=flat-square)
 ![MIT License](https://img.shields.io/badge/License-MIT-387C6D?style=flat-square)
 ![Static Site](https://img.shields.io/badge/Stack-HTML%20%2F%20CSS%20%2F%20Vanilla%20JS-343F56?style=flat-square)
 ![No Build](https://img.shields.io/badge/Build-Zero-E9896A?style=flat-square)

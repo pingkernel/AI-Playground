@@ -417,6 +417,10 @@ body::after {
   margin-left: auto;
 }
 
+.site-header .theme-toggle {
+  margin-left: auto;
+}
+
 .brand {
   font-family: var(--font-serif);
   font-weight: 600;
@@ -574,26 +578,9 @@ h1 {
   text-wrap: balance;
 }
 
-/* React Bits 风格：流光渐变强调字（#A9CDB8 × #123B36） */
+/* 标题强调字：实色，不做渐变文字 */
 .grad {
-  background: linear-gradient(
-    110deg,
-    var(--accent) 0%,
-    var(--palette-sage) 38%,
-    var(--text) 50%,
-    var(--accent) 62%,
-    var(--palette-sage) 100%
-  );
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shiny-sweep 4.5s linear infinite;
-}
-
-@keyframes shiny-sweep {
-  0% { background-position: 200% 50%; }
-  100% { background-position: -40% 50%; }
+  color: var(--accent);
 }
 
 .hero-sub {
@@ -1239,6 +1226,7 @@ body > main:not(.wrap) {
   margin: 0 auto;
   padding: 48px 24px 80px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
 
@@ -1411,7 +1399,13 @@ body > main:not(.wrap) {
 
 @media (max-width: 560px) {
   .counters {
-    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .counter {
+    padding: 12px 10px;
+  }
+  .counter-num {
+    font-size: 24px;
   }
 }
 
@@ -1757,6 +1751,10 @@ body > main:not(.wrap) {
 @media (max-width: 680px) {
   .compare-grid {
     grid-template-columns: 1fr;
+  }
+  .prob-row {
+    grid-template-columns: minmax(3em, auto) 1fr 3.6em;
+    gap: 10px;
   }
 }
 
