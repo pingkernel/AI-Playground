@@ -11,31 +11,6 @@ import Lenis from './vendor/lenis.mjs';
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ── 1. 顶部滚动进度条 ── */
-  function initScrollProgress() {
-    const bar = document.createElement('div');
-    bar.className = 'scroll-progress';
-    bar.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(bar);
-
-    let ticking = false;
-    function update() {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
-      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      ticking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    update();
-  }
-
   /* ── 2. 滚动分层入场（IntersectionObserver） ── */
   function initScrollReveal() {
     const selector = [
@@ -214,7 +189,7 @@ import Lenis from './vendor/lenis.mjs';
       const last = trail[trail.length - 1];
       if (last && Math.hypot(x - last.x, y - last.y) < 2.5) return;
       trail.push({ x, y, life: 1 });
-      if (trail.length > 32) trail.shift();
+      if (trail.length > 20) trail.shift();
       startLoop();
     }
 
@@ -222,7 +197,7 @@ import Lenis from './vendor/lenis.mjs';
       // 双圈扩散涟漪 + 8 颗动感微粒子（#A9CDB8 × #123B36）
       ripples.push({ x, y, r: 4, maxR: 54, life: 1, color: '#A9CDB8' });
       ripples.push({ x, y, r: 2, maxR: 32, life: 0.9, color: '#123B36' });
-      const count = 8;
+      const count = 4;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
         const speed = 2.2 + Math.random() * 2.8;
@@ -244,7 +219,7 @@ import Lenis from './vendor/lenis.mjs';
 
       // 鼠标拖尾（#A9CDB8 → #123B36 渐细丝带）
       for (let i = trail.length - 1; i >= 0; i--) {
-        trail[i].life -= 0.048;
+        trail[i].life -= 0.072;
         if (trail[i].life <= 0) trail.splice(i, 1);
       }
       if (trail.length > 1) {
@@ -440,7 +415,7 @@ import Lenis from './vendor/lenis.mjs';
     layer.className = 'meteor-layer';
     layer.setAttribute('aria-hidden', 'true');
 
-    const count = window.innerWidth < 640 ? 6 : 12;
+    const count = window.innerWidth < 640 ? 3 : 6;
     for (let i = 0; i < count; i++) {
       const m = document.createElement('span');
       m.className = 'meteor';
@@ -467,7 +442,7 @@ import Lenis from './vendor/lenis.mjs';
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(() => {
           el.classList.add('is-tilting');
-          el.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg) scale(1.015)`;
+          el.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) scale(1.01)`;
         });
       });
 
@@ -525,7 +500,6 @@ import Lenis from './vendor/lenis.mjs';
   }
 
   function boot() {
-    initScrollProgress();
     initSmoothScroll();
     initScrollReveal();
     initMagnetic();
