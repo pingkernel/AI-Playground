@@ -3,90 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="实验 03 · 注意力：点住一个词，看 AI 的目光落在句子里哪几个词上——线越粗，看得越用力。（教学模拟，手工权重）" />
+    <meta name="description" content="点一个词，看它在看谁。（教学模拟）" />
     <title>03 · 注意力 — AI 拆解实验室</title>
-    <!-- v4：站点 favicon（assets/favicon.svg 由实现波生成，此处只放引用） -->
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-    <!-- v4 双主题：防 FOUC 主题早置，须在样式表之前（经典同步脚本，勿加 defer/module） -->
+    <!-- 主题早置：防止深色模式闪白，须在样式表之前 -->
     <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../style.css" />
   </head>
-  <body>
-    <!-- 区 1 · sticky 页头：返回 + 教学模拟徽标（COPY §4 徽标胶囊） -->
+  <body class="page-lab">
     <header class="site-header">
-      <a class="nav-link" href="../index.html">← 返回首页</a>
-      <span class="badge badge--sim">教学模拟 · 手工权重</span>
-      <!-- v4 双主题：主题切换按钮，样式归 style.css .theme-toggle；点击委托在 js/theme.js，页面脚本无需处理 -->
-      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换深浅色主题">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="5" />
-          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-        </svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
-        </svg>
-      </button>
+      <div class="wrap site-head">
+        <a class="nav-link" href="../index.html"><span aria-hidden="true">←</span> 首页</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换深浅色主题">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+        </button>
+      </div>
     </header>
 
-    <main>
-      <!-- 区 2 · h1 与一句话结论 -->
+    <main class="wrap page">
       <section class="page-intro">
-        <h1>03 · 注意力</h1>
+        <p class="sim-note">实验 03 · 教学模拟（手工权重）</p>
+        <h1>注意力</h1>
         <p class="conclusion">一个词的意思，看它旁边站着谁。</p>
       </section>
 
-      <!-- 区 3 · 比喻卡（COPY §4 生活比喻） -->
-      <section class="metaphor">
-        <article class="card">
-          <h2 class="metaphor-title">先打个比方</h2>
-          <p class="metaphor-text">老师说「请她来回答」时，全班目光会一起扫向刚才举手的那个人；AI 读到「她」，也一样回头去找被提到过的人。</p>
-        </article>
-      </section>
-
-      <!-- 区 4 · 连线卡（上视图） -->
       <section id="demo" class="playground">
         <article class="card">
-          <!-- 说明句文案来源：COPY §4 徽标说明句 -->
-          <p class="sim-note">权重矩阵为手工构造的教学模拟，非真实模型计算结果。</p>
-
           <div class="demo-presets scene-picker" role="group" aria-label="场景切换">
             <button type="button" class="demo-chip" id="scene-1" data-scene="1" aria-pressed="true">她指谁</button>
             <button type="button" class="demo-chip" id="scene-2" data-scene="2" aria-pressed="false">一语多义</button>
             <button type="button" class="demo-chip" id="scene-3" data-scene="3" aria-pressed="false">对调再看</button>
           </div>
 
-          <!-- 初始词块 = COPY §4 翻转对照·句 A（场景 1 占位）；场景 2 例句待 DATA-attention.md（未建，批 C 前置阻塞）。
-               批 C：按场景重排词块并动态切换三态 is-current / is-attended / is-dimmed（互斥，优先级 current>attended>dimmed，DESIGN §8.4）；
-               场景 3 换 COPY §4 句 B：小红把书递给小明，因为她没带书。 -->
+          <!-- 初始词块（场景 1 占位）；JS 初始化时按场景重建词块并切换三态 -->
           <p class="tok-line">
             <span class="tok" data-i="0">小明</span><span class="tok" data-i="1">把书</span><span class="tok" data-i="2">递给</span><span class="tok" data-i="3">小红</span><span class="tok" data-i="4">，</span><span class="tok" data-i="5">因为</span><span class="tok is-current" data-i="6">她</span><span class="tok" data-i="7">没带书。</span>
           </p>
 
-          <!-- COPY §4 翻转对照·提示语：批 C 在场景 3 时移除 hidden -->
+          <!-- 场景 3 时由 attention.js 移除 hidden -->
           <p class="swap-note" hidden>两个人名一换位置，看「她」的目光跟着挪到谁身上。</p>
 
-          <!-- 批 C：向 svg 注入连线（line/path），线宽=1+3w、透明度=0.15+0.85w，一律 var(--accent)（DESIGN §8.10）；
-               移动端：.arc-wrap 由 CSS 波加 overflow-x 横滚，svg 最小宽度按词块行实测后定 -->
           <div class="arc-wrap">
             <svg id="arc-svg" class="arc-svg" aria-hidden="true"></svg>
           </div>
 
-          <p class="demo-note">点任意一个词看连线，线越粗权重越高。</p>
+          <p class="demo-note">点词看连线，线越粗权重越高。</p>
         </article>
       </section>
 
-      <!-- 过渡行（lead 指定文案） -->
-      <p class="view-divider">同一件事的两种看法 ↓</p>
-
-      <!-- 区 5 · 热力图卡（下视图） -->
-      <section class="heatmap" aria-label="热力图视图">
+      <section class="heatmap" aria-label="注意力热力表">
         <article class="card">
-          <p class="demo-note">每行表示这个词在看谁，颜色越深权重越高。</p>
+          <p class="demo-note">行 = 谁在看，列 = 被看的词；颜色越深，权重越高。</p>
 
           <div class="scroll-x" tabindex="0" role="region" aria-label="注意力热力表，左右滚动查看">
-            <!-- 批 C：由 attention.js 按 DATA-attention 矩阵重建 N×N 行列；
-                 .heat-cell 固定 44px 方格；首列行头 sticky 由 .scroll-x th:first-child 实现（DESIGN §8.9）；
-                 移动端：表头 sticky + 容器横滚已由 .scroll-x 承担 -->
+            <!-- 占位结构，attention.js 按当前场景矩阵重建 N×N -->
             <table id="heat-table" class="heat-table">
               <thead>
                 <tr>
@@ -118,12 +94,9 @@
               </tbody>
             </table>
           </div>
-          <!-- 角标（lead 指定 .badge--sim 小号「演示数据」；小号样式由 CSS 波处理） -->
-          <span class="badge badge--sim heat-badge">演示数据</span>
         </article>
       </section>
 
-      <!-- 区 6 · 注意力温度滑块 -->
       <section class="attn-temp" aria-label="注意力温度">
         <article class="card">
           <div class="slider-block">
@@ -131,9 +104,7 @@
               <label class="slider-label" for="attn-slider">注意力温度</label>
               <span class="slider-value" id="attn-value" aria-hidden="true">1.0</span>
             </div>
-            <!-- 0.1+9×0.1=1.0，网格无跳档；批 C 重算 softmax 时同步气泡与 aria 值 -->
             <input type="range" class="slider" id="attn-slider" min="0.1" max="2.5" step="0.1" value="1.0" />
-            <!-- 语义行文案来源：COPY §4 注意力温度滑块·左端/右端（仅两端，无中档词条） -->
             <div class="slider-tags">
               <span class="slider-tag">盯紧一个</span>
               <span class="slider-tag">雨露均沾</span>
@@ -142,27 +113,25 @@
         </article>
       </section>
 
-      <!-- 区 7 · 数学弹层（COPY §4 数学展开·第 1-4 步） -->
       <section class="math" aria-label="查看数学">
-        <!-- 实现波新增，待 lead 归档：弹层触发按钮（无入口则弹层不可达）；文案沿用全站「查看数学」叫法 -->
         <button type="button" id="math-open" class="btn btn-secondary" aria-haspopup="dialog" aria-controls="math-pop" aria-expanded="false">查看数学</button>
-        <!-- 批 C：ESC / 点空白关闭并还原焦点（DESIGN §8.9）；开合只切 hidden（打开时 pop.focus()，已带 tabindex="-1"），math-open 翻转 aria-expanded -->
+        <!-- 单层弹层：开合只切 hidden，ESC / 点空白关闭并还原焦点（attention.js 处理） -->
         <div id="math-pop" class="math-pop" role="dialog" aria-label="数学展开" hidden tabindex="-1">
           <ol class="math-steps">
-            <li>算相似度：两两做点积 —— 人话：问一句「你俩多般配」，答个分数。</li>
-            <li>分数除以 √dk —— 人话：分差太大容易偏心，先统一缩一缩。</li>
-            <li>softmax 变比例 —— 人话：把分数折成注意力配额，加起来正好一百分。</li>
-            <li>按比例取信息 —— 人话：照配额从每个词那儿搬信息，拼出新的理解。</li>
+            <li>两个词各出一个向量，点积就是它们的相似度。</li>
+            <li>分数除以 √dk，再用 softmax 变成加起来等于 1 的权重。</li>
+            <li>按权重把每个词的信息加起来，就是这个词的新表示。</li>
           </ol>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p class="footer-note">所有计算都在你的浏览器里完成，不发送任何数据。</p>
+      <div class="wrap foot-in">
+        <p>教学模拟，不是真实模型；所有计算都在你的浏览器里完成。</p>
+      </div>
     </footer>
 
-    <!-- 页面私有样式归 style.css experiments 分区 -->
     <script type="module" src="../js/motion.js"></script>
     <script type="module" src="./attention.js"></script>
   </body>
