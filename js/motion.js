@@ -201,6 +201,7 @@
 
     const trail = [];
     const ripples = [];
+    const sparks = [];
     let raf = 0;
 
     function startLoop() {
@@ -209,24 +210,39 @@
 
     function addTrailPoint(x, y) {
       const last = trail[trail.length - 1];
-      if (last && Math.hypot(x - last.x, y - last.y) < 3) return;
+      if (last && Math.hypot(x - last.x, y - last.y) < 2.5) return;
       trail.push({ x, y, life: 1 });
-      if (trail.length > 26) trail.shift();
+      if (trail.length > 32) trail.shift();
       startLoop();
     }
 
     function addClickBurst(x, y) {
-      // 克制的单圈水墨涟漪，去掉廉价的彩色粒子爆裂
-      ripples.push({ x, y, r: 4, maxR: 38, life: 1 });
+      // 双圈扩散涟漪 + 8 颗动感微粒子（#A9CDB8 × #123B36）
+      ripples.push({ x, y, r: 4, maxR: 54, life: 1, color: '#A9CDB8' });
+      ripples.push({ x, y, r: 2, maxR: 32, life: 0.9, color: '#123B36' });
+      const count = 8;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 2.2 + Math.random() * 2.8;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 2.2 + Math.random() * 2,
+          color: i % 2 === 0 ? '#A9CDB8' : '#123B36',
+          life: 1,
+        });
+      }
       startLoop();
     }
 
     function frame() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-      // 鼠标拖尾（极细单色墨迹，不抢视觉重心）
+      // 鼠标拖尾（#A9CDB8 → #123B36 渐细丝带）
       for (let i = trail.length - 1; i >= 0; i--) {
-        trail[i].life -= 0.068;
+        trail[i].life -= 0.048;
         if (trail[i].life <= 0) trail.splice(i, 1);
       }
       if (trail.length > 1) {
@@ -239,33 +255,52 @@
           ctx.beginPath();
           ctx.moveTo(prev.x, prev.y);
           ctx.lineTo(curr.x, curr.y);
-          ctx.globalAlpha = Math.max(0, curr.life * ratio * 0.28);
-          ctx.strokeStyle = colors.accent;
-          ctx.lineWidth = Math.max(0.6, ratio * curr.life * 2.6);
+          ctx.globalAlpha = Math.max(0, curr.life * ratio * 0.55);
+          ctx.strokeStyle = i > trail.length * 0.55 ? '#A9CDB8' : '#123B36';
+          ctx.lineWidth = Math.max(0.8, ratio * curr.life * 5.8);
           ctx.stroke();
         }
       }
 
-      // 点击扩散涟漪
+      // 点击双圈涟漪
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
         rp.r += (rp.maxR - rp.r) * 0.14;
-        rp.life -= 0.05;
+        rp.life -= 0.04;
         if (rp.life <= 0) {
           ripples.splice(i, 1);
           continue;
         }
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.globalAlpha = rp.life * 0.42;
-        ctx.strokeStyle = colors.accent;
-        ctx.lineWidth = Math.max(0.8, rp.life * 1.6);
+        ctx.globalAlpha = rp.life * 0.65;
+        ctx.strokeStyle = rp.color;
+        ctx.lineWidth = Math.max(0.8, rp.life * 2.4);
         ctx.stroke();
+      }
+
+      // 点击粒子
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vx *= 0.92;
+        sp.vy *= 0.92;
+        sp.life -= 0.042;
+        if (sp.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+        ctx.globalAlpha = sp.life * 0.88;
+        ctx.fillStyle = sp.color;
+        ctx.fill();
       }
 
       ctx.globalAlpha = 1;
 
-      if (trail.length > 0 || ripples.length > 0) {
+      if (trail.length > 0 || ripples.length > 0 || sparks.length > 0) {
         raf = requestAnimationFrame(frame);
       } else {
         raf = 0; // 空闲自动停止渲染循环
@@ -355,6 +390,138 @@
     schedule();
   }
 
+  /* ── 8. 页面切换动画（原生 MPA View Transitions + 全浏览器幕布兜底） ── */
+  function initPageTransitions() {
+    if (reduced) return;
+
+    const supportsCrossDocVT =
+      typeof CSS !== 'undefined' &&
+      typeof CSS.supports === 'function' &&
+      CSS.supports('view-transition-name: site-nav') &&
+      'onpagereveal' in window;
+
+    if (supportsCrossDocVT) return;
+
+    const curtain = document.createElement('div');
+    curtain.className = 'page-curtain';
+    curtain.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(curtain);
+
+    window.addEventListener('pageshow', () => {
+      curtain.classList.remove('is-active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+      const raw = link.getAttribute('href') || '';
+      if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:')) return;
+
+      let url;
+      try { url = new URL(link.href, window.location.href); } catch (_) { return; }
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+
+      e.preventDefault();
+      curtain.classList.add('is-active');
+      setTimeout(() => { window.location.href = url.href; }, 240);
+    });
+  }
+
+  /* ── 9. Aceternity 风格流星雨背景 ── */
+  function initMeteors() {
+    if (reduced) return;
+
+    const layer = document.createElement('div');
+    layer.className = 'meteor-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    const count = window.innerWidth < 640 ? 6 : 12;
+    for (let i = 0; i < count; i++) {
+      const m = document.createElement('span');
+      m.className = 'meteor';
+      m.style.top = `${(Math.random() * 55 - 10).toFixed(1)}%`;
+      m.style.left = `${(Math.random() * 110 + 10).toFixed(1)}%`;
+      m.style.setProperty('--m-dur', `${(3.8 + Math.random() * 4.2).toFixed(2)}s`);
+      m.style.setProperty('--m-delay', `${(Math.random() * 6).toFixed(2)}s`);
+      layer.appendChild(m);
+    }
+
+    document.body.prepend(layer);
+  }
+
+  /* ── 10. Aceternity 风格 3D 透视倾斜（小剧场框） ── */
+  function initTiltVisuals() {
+    if (reduced || !finePointer) return;
+
+    document.querySelectorAll('.card-visual').forEach((el) => {
+      let raf = 0;
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          el.classList.add('is-tilting');
+          el.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg) scale(1.015)`;
+        });
+      });
+
+      el.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(raf);
+        el.classList.remove('is-tilting');
+        el.style.transform = '';
+      });
+    });
+  }
+
+  /* ── 11. React Bits 风格：入场字符解密闪现（仅首次可见播放一次，hover 不再重复触发） ── */
+  function initScrambleText() {
+    if (reduced) return;
+
+    const GLYPHS = '01#@%&*+=-/<>';
+    const els = Array.from(document.querySelectorAll('.brand, .card h3'));
+    if (!els.length) return;
+
+    function playOnce(el) {
+      if (el.dataset.scrambled === '1') return;
+      el.dataset.scrambled = '1';
+      const original = el.textContent;
+      if (!original) return;
+
+      let frame = 0;
+      const total = original.length + 5;
+      const timer = setInterval(() => {
+        frame += 1;
+        el.textContent = [...original].map((ch, i) => {
+          if (ch.trim() === '' || i < frame - 2) return ch;
+          return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        }).join('');
+        if (frame >= total) {
+          clearInterval(timer);
+          el.textContent = original;
+        }
+      }, 34);
+    }
+
+    if (typeof IntersectionObserver !== 'function') {
+      els.forEach(playOnce);
+      return;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        playOnce(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.25 });
+
+    els.forEach((el) => io.observe(el));
+  }
+
   function boot() {
     initScrollProgress();
     initScrollReveal();
@@ -363,6 +530,10 @@
     initDynamicPop();
     initPointerFX();
     initParallax();
+    initPageTransitions();
+    initMeteors();
+    initTiltVisuals();
+    initScrambleText();
   }
 
   if (document.readyState === 'loading') {

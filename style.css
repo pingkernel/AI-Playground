@@ -1,35 +1,35 @@
 /* ============================================================
    AI 拆解实验室 · style.css
    设计语言：dsh-guizang-design（电子杂志风 × 瑞士网格）
-   配色基准：ColorHunt #F8F5F1 / #E9896A / #387C6D / #343F56
+   配色基准：#F8F5F1 / #1C2331 基座 · #A9CDB8 与 #123B36 双强调
    圆角策略：连续曲线（corner-shape: squircle，老浏览器平滑回退）
    排版约束：衬线标题 · 清晰无衬线正文（17px / 1.85）· 等宽元信息
    ============================================================ */
 
-/* ---------- ① 令牌：Dark 基座（钢笔墨蓝 #1C2331 / #343F56） ---------- */
+/* ---------- ① 令牌：Dark 基座（原蓝橙位置替换为 #A9CDB8 / #123B36） ---------- */
 :root {
-  /* 核心四色（ColorHunt: F8F5F1 / E9896A / 387C6D / 343F56） */
-  --palette-mist: #F8F5F1;   /* 杂志暖纸 */
-  --palette-sage: #E9896A;   /* 陶土珊瑚 */
-  --palette-jade: #387C6D;   /* 松石青绿 */
-  --palette-pine: #343F56;   /* 墨蓝板岩 */
+  /* 核心强调色 */
+  --palette-mist: #F8F5F1;
+  --palette-sage: #A9CDB8;   /* 原橙色强调位置 */
+  --palette-jade: #123B36;   /* 原蓝色强调位置 */
+  --palette-pine: #343F56;
 
-  /* 语义色（dark：深夜墨蓝 + 暖纸字，WCAG AA 全达标） */
+  /* 语义色（dark：深夜底 + #A9CDB8 / #123B36 强调） */
   --bg:            #1C2331;
   --bg-2:          #222A3A;
   --card:          #232C3D;
   --surface:       #2A3347;
   --line:          rgba(248, 245, 241, 0.12);
   --line-2:        rgba(248, 245, 241, 0.22);
-  --border-strong: rgba(203, 210, 222, 0.44);
+  --border-strong: rgba(169, 205, 184, 0.48);
   --text:          #F8F5F1;
   --text-2:        #CBD2DE;
   --text-3:        #9AA6BC;
-  --accent:        #68B8A6;   /* 从 #387C6D 提亮以满足深底 ≥4.5:1 对比 */
-  --accent-fill:   #387C6D;   /* 图形与进度条实底 */
-  --accent-2:      #E9896A;   /* 次级强调：陶土珊瑚 */
-  --gold:          #E9896A;   /* 高亮锚点统一到陶土珊瑚 */
-  --accent-ink:    #141A24;
+  --accent:        #A9CDB8;   /* 深底主强调 */
+  --accent-fill:   #123B36;   /* 深松针实底 */
+  --accent-2:      #CFE5D8;   /* 高亮次强调（浅鼠尾草） */
+  --gold:          #A9CDB8;
+  --accent-ink:    #123B36;   /* 深松针字配 #A9CDB8 按钮 */
   --glow-opacity:  0.14;
   --tex-op:        0.04;
 
@@ -80,27 +80,27 @@
   --w: 0%;
 }
 
-/* 亮色模式：暖纸杂志底 #F8F5F1 + 墨蓝 #343F56 */
+/* 亮色模式：暖纸底 #F8F5F1 + 原蓝橙位置替换为 #123B36 / #A9CDB8 */
 [data-theme=light] {
   --bg:            #F8F5F1;
   --bg-2:          #EFEAE2;
   --card:          #FFFFFF;
   --surface:       #FFFFFF;
-  --line:          rgba(52, 63, 86, 0.13);
-  --line-2:        rgba(52, 63, 86, 0.22);
-  --border-strong: rgba(52, 63, 86, 0.44);
-  --text:          #262F42;
-  --text-2:        #343F56;
-  --text-3:        #525E75;
-  --accent:        #2E6B5E;   /* 从 #387C6D 微压以满足浅底 ≥4.5:1 对比 */
-  --accent-fill:   #387C6D;
-  --accent-2:      #B34D30;   /* 从 #E9896A 压深以满足浅底文字 ≥4.5:1 */
-  --gold:          #B34D30;
+  --line:          rgba(18, 59, 54, 0.13);
+  --line-2:        rgba(18, 59, 54, 0.22);
+  --border-strong: rgba(18, 59, 54, 0.44);
+  --text:          #123B36;
+  --text-2:        #24524C;
+  --text-3:        #476E68;
+  --accent:        #123B36;   /* 亮底主强调 */
+  --accent-fill:   #123B36;
+  --accent-2:      #2E6655;   /* 次强调压深以满足浅底文字 ≥4.5:1 */
+  --gold:          #123B36;
   --accent-ink:    #F8F5F1;
   --glow-opacity:  0.12;
   --tex-op:        0.045;
-  --shadow-card:   0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px rgba(52, 63, 86, 0.06);
-  --shadow-pop:    0 18px 44px rgba(52, 63, 86, 0.14);
+  --shadow-card:   0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px rgba(18, 59, 54, 0.06);
+  --shadow-pop:    0 18px 44px rgba(18, 59, 54, 0.14);
 }
 
 /* 连续曲线（Squircle / Superellipse）：现代 Chromium 原生支持 */
@@ -150,15 +150,82 @@ html {
   text-spacing-trim: normal;
 }
 
-/* 跨页面平滑过渡（支持 MPA View Transitions 的现代浏览器） */
+/* 跨页面平滑过渡（现代浏览器原生 MPA View Transitions） */
 @view-transition {
   navigation: auto;
 }
 
-/* 主题切换圆形扩散（仅在 theme.js 触发期间启用，避免干扰其他过渡） */
+.nav,
+.site-header {
+  view-transition-name: site-nav;
+}
+
+::view-transition-old(root) {
+  animation: page-vt-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: page-vt-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-vt-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0) scale(0.985);
+  }
+}
+
+@keyframes page-vt-in {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 跨页切换遮罩幕布（全浏览器兜底） */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: var(--bg);
+  pointer-events: none;
+  transform: translate3d(0, 100%, 0);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+.page-curtain::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--palette-sage), var(--accent-2));
+}
+
+.page-curtain.is-active {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* 主题切换圆形扩散（仅在 theme.js 触发期间启用，覆盖页面切换动画并让顶栏一并参与扩散） */
+html.is-theme-vt .nav,
+html.is-theme-vt .site-header {
+  view-transition-name: none;
+}
+
 html.is-theme-vt::view-transition-old(root),
 html.is-theme-vt::view-transition-new(root) {
-  animation: none;
+  animation: none !important;
   mix-blend-mode: normal;
 }
 
@@ -324,9 +391,15 @@ a {
   width: 8px;
   height: 8px;
   border-radius: 4px;
-  background: var(--accent-fill);
+  background: var(--palette-sage);
   display: inline-block;
   transform: rotate(45deg);
+  transition: transform 0.45s var(--ease), background 0.25s var(--ease);
+}
+
+.brand:hover::before {
+  transform: rotate(225deg) scale(1.18);
+  background: var(--accent);
 }
 
 .nav-links {
@@ -459,9 +532,26 @@ h1 {
   text-wrap: balance;
 }
 
-/* 克制单色强调，去掉花哨动画下划线 */
+/* React Bits 风格：流光渐变强调字（#A9CDB8 × #123B36） */
 .grad {
-  color: var(--accent);
+  background: linear-gradient(
+    110deg,
+    var(--accent) 0%,
+    var(--palette-sage) 38%,
+    var(--text) 50%,
+    var(--accent) 62%,
+    var(--palette-sage) 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-sweep 4.5s linear infinite;
+}
+
+@keyframes shiny-sweep {
+  0% { background-position: 200% 50%; }
+  100% { background-position: -40% 50%; }
 }
 
 .hero-sub {
@@ -508,14 +598,29 @@ h1 {
 }
 
 .btn-primary {
+  position: relative;
+  overflow: hidden;
   background: var(--accent);
   color: var(--accent-ink);
   border-color: transparent;
 }
 
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.34) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.6s var(--ease);
+}
+
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--palette-sage) 30%, transparent);
 }
 
 .btn-ghost,
@@ -549,7 +654,20 @@ h1 {
   animation: none;
 }
 
-/* ---------- ⑤ 现场演示卡 ---------- */
+/* ---------- Aceternity UI 风格：可动画旋转锥形边框角度 ---------- */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+/* ---------- ⑤ 现场演示卡（#A9CDB8 × #123B36 旋转流光边框） ---------- */
 .demo {
   overflow: hidden;
   max-width: 100%;
@@ -561,6 +679,30 @@ h1 {
   box-shadow: var(--shadow-card);
   padding: 26px 28px;
   position: relative;
+}
+
+.demo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    transparent 110deg,
+    #123B36 160deg,
+    #A9CDB8 195deg,
+    transparent 245deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: border-spin 6s linear infinite;
+  opacity: 0.95;
 }
 
 .demo-head {
@@ -651,13 +793,17 @@ h1 {
 }
 
 @keyframes tok-in {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(6px) scale(0.94);
+    transform: translateY(8px) scale(0.86) rotate(-2deg);
   }
-  to {
+  70% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(-2px) scale(1.03) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
   }
 }
 
@@ -710,14 +856,14 @@ h1 {
 }
 
 [data-theme="light"] .token-strip .tok.t1 {
-  background: #FBE9E2;
-  border-color: #E2A18A;
-  color: #262F42;
+  background: #DFECE5;
+  border-color: #A9CDB8;
+  color: #123B36;
 }
 
 [data-theme="light"] .token-strip .tok.t4 {
-  background: #343F56;
-  border-color: #343F56;
+  background: #123B36;
+  border-color: #123B36;
   color: #F8F5F1;
 }
 
@@ -1507,7 +1653,14 @@ body > main:not(.wrap) {
 }
 
 .prob-row.is-top .prob-fill {
-  background: var(--accent);
+  background: linear-gradient(90deg, #123B36, #A9CDB8, #123B36);
+  background-size: 220% 100%;
+  animation: bar-sheen 2.8s linear infinite;
+}
+
+@keyframes bar-sheen {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
 }
 
 .prob-pct {
@@ -1655,7 +1808,7 @@ body > main:not(.wrap) {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-fill) 32%, transparent);
 }
 
 .tok-line .tok.is-attended {
@@ -1768,11 +1921,11 @@ body > main:not(.wrap) {
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 3px;
   z-index: 60;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: var(--accent);
+  background: linear-gradient(90deg, #123B36, #A9CDB8);
   pointer-events: none;
 }
 
@@ -2151,6 +2304,81 @@ a.card::after,
   }
 }
 
+/* ---------- Aceternity UI 流星雨背景（#A9CDB8 × #123B36） ---------- */
+.meteor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.meteor {
+  position: absolute;
+  width: 130px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #A9CDB8, color-mix(in srgb, #123B36 65%, transparent), transparent);
+  opacity: 0;
+  transform: rotate(215deg);
+  animation: meteor-fall var(--m-dur, 4.5s) linear var(--m-delay, 0s) infinite;
+}
+
+.meteor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #A9CDB8;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, #A9CDB8 55%, transparent);
+}
+
+@keyframes meteor-fall {
+  0% {
+    opacity: 0;
+    transform: rotate(215deg) translateX(0);
+  }
+  8% {
+    opacity: 0.78;
+  }
+  65% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(215deg) translateX(-620px);
+  }
+}
+
+/* ---------- 3D 透视倾斜小剧场框 ---------- */
+.card-visual {
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.card-visual.is-tilting {
+  border-color: color-mix(in srgb, #A9CDB8 70%, var(--line));
+  box-shadow: 0 16px 34px color-mix(in srgb, #123B36 22%, transparent);
+}
+
+/* ---------- Uiverse 风格：芯片与开关触感悬停发光 ---------- */
+.demo-chip,
+.toggle {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.demo-chip:hover,
+.toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px color-mix(in srgb, #A9CDB8 28%, transparent);
+}
+
 /* 鼠标拖尾与点击涟漪画布（不拦截点击） */
 .cursor-trail {
   position: fixed;
@@ -2161,6 +2389,13 @@ a.card::after,
 
 /* ---------- ⑫ 动效尊重系统设置 ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .meteor-layer,
+  .page-curtain {
+    display: none;
+  }
+  .demo::before {
+    animation: none;
+  }
   .cursor-trail {
     display: none;
   }
