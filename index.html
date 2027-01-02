@@ -4,33 +4,33 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI 拆解实验室——动手弄懂 AI 的原理</title>
+    <title>AI 拆解实验室 — 把 AI 拆开看</title>
     <meta
       name="description"
-      content="AI 拆解实验室：零基础也能玩的中文 AI 科普站——把 Token、温度、注意力做成能上手拆的小实验，打开浏览器就能玩。"
+      content="三个浏览器小实验：Token 切分、温度、注意力。打开就能动手，不注册、不联网。"
     />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <!-- 背景特效层：纯装饰，整体 aria-hidden -->
+  <body class="page-home">
     <div class="bg-fx" aria-hidden="true">
-      <div class="aurora"><i></i><i></i></div>
       <div class="glow"></div>
       <div class="grid-bg"></div>
     </div>
 
     <header class="nav">
-      <div class="wrap">
-        <a class="brand" href="#">AI 拆解实验室</a>
+      <div class="wrap nav-inner">
+        <a class="brand" href="./" aria-label="AI 拆解实验室 · 首页">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="8" height="8" rx="2" />
+            <rect x="14" y="2" width="8" height="8" rx="2" opacity=".55" />
+            <rect x="8" y="14" width="8" height="8" rx="2" />
+          </svg>
+          <span>AI 拆解实验室</span>
+        </a>
         <nav class="nav-links" aria-label="站点导航">
-          <a href="#experiments">三个实验</a>
-          <a
-            href="https://github.com/1231234567812/AI-Playground"
-            target="_blank"
-            rel="noreferrer"
-            >GitHub</a
-          >
+          <a href="#experiments">实验</a>
+          <a href="https://github.com/1231234567812/AI-Playground" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
         <button
           class="theme-toggle"
@@ -38,180 +38,182 @@
           type="button"
           aria-label="切换深浅色主题"
         >
-          <svg
-            class="sun"
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="4" />
-            <path
-              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-            />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
           </svg>
-          <svg
-            class="moon"
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" />
           </svg>
         </button>
       </div>
     </header>
 
-    <main class="wrap">
+    <main>
       <section class="hero">
-        <h1 class="rise d1">
-          把 AI <span class="grad">拆开</span>看
-        </h1>
-        <p class="hero-sub rise d2">
-          三个纯浏览器小实验：Token 切分、温度调节、注意力连线。
-        </p>
-        <div class="cta rise d3">
-          <a class="btn btn-primary" href="#experiments">开始实验</a>
-          <a
-            class="btn btn-ghost"
-            href="https://github.com/1231234567812/AI-Playground"
-            target="_blank"
-            rel="noreferrer"
-            >GitHub 源码</a
-          >
-        </div>
+        <div class="wrap">
+          <div class="hero-grid">
+            <h1 class="hero-title" aria-label="把 AI 拆开看">
+              <span class="ht-line" aria-hidden="true">
+                <span class="ht-ch" style="--i: 0">把</span>
+                <span class="ht-ch ht-gap" style="--i: 1">&nbsp;</span>
+                <span class="ht-ch" style="--i: 2">A</span>
+                <span class="ht-ch" style="--i: 3">I</span>
+              </span>
+              <span class="ht-line" aria-hidden="true">
+                <span class="ht-ch ht-accent" style="--i: 4">拆</span>
+                <span class="ht-ch ht-accent" style="--i: 5">开</span>
+                <span class="ht-ch" style="--i: 6">看</span>
+                <svg class="ht-star" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4-2.4 8.1-2.4-8.1L1.5 12l8.1-2.4z" />
+                </svg>
+              </span>
+            </h1>
 
-        <!-- 演示卡：ID 契约 demo-input / demo-tokens / c-tok / c-chr / c-wrd（hero-demo 为兼容钩子） -->
-        <div
-          class="demo hero-demo rise d4"
-          role="group"
-          aria-label="token 切分现场演示"
-        >
-          <div class="demo-head">
-            <b>① 你打一句话</b>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <b>② 自动切成小块</b>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <b>③ AI 只读这些块</b>
+            <div class="hero-side">
+              <p class="hero-sub">三个小实验：AI 怎么读、怎么选、怎么连。</p>
+              <div class="cta">
+                <a class="btn btn-primary" href="#experiments">开始实验</a>
+                <a
+                  class="btn btn-ghost"
+                  href="https://github.com/1231234567812/AI-Playground"
+                  target="_blank"
+                  rel="noreferrer"
+                  >GitHub</a
+                >
+              </div>
+            </div>
           </div>
-          <input
-            id="demo-input"
-            type="text"
-            maxlength="40"
-            placeholder="在这里打一句话，比如：今天吃什么？"
-            aria-label="输入一句话，看 token 切分演示"
-          />
-          <div class="demo-presets hero-presets" role="group" aria-label="快捷示例">
-            <button type="button" class="demo-chip" data-preset="画蛇添足">试试：画蛇添足</button>
-            <button type="button" class="demo-chip" data-preset="你好 world，AI！">试试：你好 world，AI！</button>
-            <button type="button" class="demo-chip" data-preset="😀🤖🍜">试试：😀🤖🍜</button>
-            <button type="button" class="demo-chip" data-preset="用Python写代码">试试：用Python写代码</button>
-          </div>
-          <div id="demo-tokens" class="token-strip" aria-live="polite">
-            <span class="demo-hint">在上面打一句话试试</span>
-          </div>
-          <div class="demo-meta">
-            <span>被切成了 <b id="c-tok">0</b> 块</span
-            ><span>你看到 <b id="c-chr">0</b> 个字符</span
-            ><span>约 <b id="c-wrd">0</b> 个词</span>
-            <span class="demo-meta-tail">模拟切分，非真实模型</span>
+
+          <!-- 实时切分演示：ID 契约 demo-input / demo-tokens / c-tok / c-chr / c-wrd -->
+          <div class="demo" role="group" aria-label="Token 切分演示">
+            <div class="demo-top">
+              <label class="visually-hidden" for="demo-input">输入一句话</label>
+              <input
+                id="demo-input"
+                type="text"
+                maxlength="40"
+                placeholder="打一句话，看它切成几块"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </div>
+            <div class="demo-presets" role="group" aria-label="示例句子">
+              <button type="button" class="demo-chip" data-preset="画蛇添足">画蛇添足</button>
+              <button type="button" class="demo-chip" data-preset="你好 world，AI！">你好 world，AI！</button>
+              <button type="button" class="demo-chip" data-preset="😀🤖🍜">😀🤖🍜</button>
+              <button type="button" class="demo-chip" data-preset="用Python写代码">用Python写代码</button>
+            </div>
+            <div id="demo-tokens" class="token-strip">
+              <span class="demo-hint">打一句话，这里会切成小块</span>
+            </div>
+            <div class="demo-meta">
+              <span>切成 <b id="c-tok">0</b> 块</span>
+              <span><b id="c-chr">0</b> 个字</span>
+              <span>约 <b id="c-wrd">0</b> 个词</span>
+              <span class="demo-meta-tail">教学模拟</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="experiments" class="cards" style="scroll-margin-top: 80px">
-        <div class="sec-head">
-          <h2>三个实验</h2>
-          <p>点开就能玩，浏览器本地运行。</p>
-        </div>
-        <div class="bento">
-          <a class="card c-token" href="experiments/token.html">
-            <span class="card-tag">01 · 输入即见</span>
-            <h3>Token 切分</h3>
-            <div class="card-visual visual-token" aria-hidden="true">
-              <div class="mini-split">
-                <span class="ms-piece p1">今天<small>#1042</small></span>
-                <span class="ms-piece p2">天气<small>#2891</small></span>
-                <span class="ms-piece p3">真好<small>#5108</small></span>
-              </div>
-            </div>
-            <p>
-              AI 看不懂一整句话，它会先拿剪刀把句子剪成小块，再给每块编个号。
-            </p>
-            <span class="card-cta">打开实验</span>
-          </a>
-          <a class="card c-temp" href="experiments/temperature.html">
-            <span class="card-tag">02 · 调节参数</span>
-            <h3>温度与随机性</h3>
-            <div class="card-visual visual-temp" aria-hidden="true">
-              <div class="mini-temp">
-                <div class="mt-row">
-                  <span class="mt-name">常见词</span>
-                  <span class="mt-track"><i class="mt-bar b1"></i></span>
-                </div>
-                <div class="mt-row">
-                  <span class="mt-name">普通词</span>
-                  <span class="mt-track"><i class="mt-bar b2"></i></span>
-                </div>
-                <div class="mt-row">
-                  <span class="mt-name">冷门词</span>
-                  <span class="mt-track"><i class="mt-bar b3"></i></span>
-                </div>
-              </div>
-            </div>
-            <p>
-              温度低，AI 永远挑最保险的词；温度调高，冷门词也有机会被抽中。
-            </p>
-            <span class="card-cta">打开实验</span>
-          </a>
-          <a class="card c-attn" href="experiments/attention.html">
-            <span class="card-tag">03 · 点击查看</span>
-            <h3>注意力</h3>
-            <p>
-              读到「她」时，AI 会回头扫一遍整句话，找出「她」到底在说谁。
-            </p>
-            <div class="card-visual visual-attn" aria-hidden="true">
-              <div class="mini-attn">
-                <svg class="mini-attn-svg" viewBox="0 0 560 54" preserveAspectRatio="xMidYMid meet">
-                  <path class="ma-arc ma-weak" d="M 392 48 Q 225 -6 58 48" />
-                  <path class="ma-arc ma-main" d="M 392 48 Q 312 0 232 48" />
-                </svg>
-                <div class="mini-attn-words">
-                  <span>小明</span>
-                  <span>把书给</span>
-                  <span class="ma-target">小红</span>
-                  <span>，因为</span>
-                  <span class="ma-source">她</span>
-                  <span>没带书</span>
-                </div>
-              </div>
-            </div>
-            <span class="card-cta">打开实验</span>
-          </a>
+      <section class="labs" id="experiments">
+        <div class="wrap">
+          <div class="labs-head" data-reveal>
+            <h2>三个实验</h2>
+            <span class="labs-index" aria-hidden="true">01 — 03</span>
+          </div>
+          <ol class="lab-list">
+            <li>
+              <a class="lab" href="experiments/token.html" data-reveal>
+                <span class="lab-no" aria-hidden="true">01</span>
+                <span class="lab-main">
+                  <span class="lab-name">Token 切分</span>
+                  <span class="lab-desc">AI 不认字，只认切碎的小块。</span>
+                </span>
+                <span class="lab-visual" aria-hidden="true">
+                  <span class="mini-split">
+                    <span class="ms-piece p1">今天<small>#1042</small></span>
+                    <span class="ms-piece p2">天气<small>#2891</small></span>
+                    <span class="ms-piece p3">真好<small>#5108</small></span>
+                  </span>
+                </span>
+                <span class="lab-go" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="lab" href="experiments/temperature.html" data-reveal>
+                <span class="lab-no" aria-hidden="true">02</span>
+                <span class="lab-main">
+                  <span class="lab-name">温度与随机性</span>
+                  <span class="lab-desc">温度越高，越敢挑冷门的词。</span>
+                </span>
+                <span class="lab-visual" aria-hidden="true">
+                  <span class="mini-temp">
+                    <span class="mt-row">
+                      <span class="mt-name">常见词</span>
+                      <span class="mt-track"><i class="mt-bar b1"></i></span>
+                    </span>
+                    <span class="mt-row">
+                      <span class="mt-name">普通词</span>
+                      <span class="mt-track"><i class="mt-bar b2"></i></span>
+                    </span>
+                    <span class="mt-row">
+                      <span class="mt-name">冷门词</span>
+                      <span class="mt-track"><i class="mt-bar b3"></i></span>
+                    </span>
+                  </span>
+                </span>
+                <span class="lab-go" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="lab" href="experiments/attention.html" data-reveal>
+                <span class="lab-no" aria-hidden="true">03</span>
+                <span class="lab-main">
+                  <span class="lab-name">注意力</span>
+                  <span class="lab-desc">读到「她」，回头看指的是谁。</span>
+                </span>
+                <span class="lab-visual" aria-hidden="true">
+                  <span class="mini-attn">
+                    <svg class="mini-attn-svg" viewBox="0 0 240 40" preserveAspectRatio="none">
+                      <path class="ma-weak" d="M200 40 Q120 -4 40 40" />
+                      <path class="ma-main" d="M200 40 Q166 10 120 40" />
+                    </svg>
+                    <span class="mini-attn-words">
+                      <span>小明</span>
+                      <span class="ma-target">小红</span>
+                      <span class="ma-source">她</span>
+                    </span>
+                  </span>
+                </span>
+                <span class="lab-go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ol>
         </div>
       </section>
     </main>
 
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-group">
+          <span>TOKEN 切分</span><i>✦</i><span>温度与随机性</span><i>✦</i><span>注意力</span><i>✦</i><span>浏览器本地运行</span><i>✦</i><span>教学模拟</span><i>✦</i>
+        </span>
+        <span class="ticker-group">
+          <span>TOKEN 切分</span><i>✦</i><span>温度与随机性</span><i>✦</i><span>注意力</span><i>✦</i><span>浏览器本地运行</span><i>✦</i><span>教学模拟</span><i>✦</i>
+        </span>
+      </div>
+    </div>
+
     <footer class="site-footer">
-      <div class="wrap">
-        <p class="footer-note">
-          本站实验用于理解原理，教学数据为模拟演示，不代表真实 AI 的回答。
-        </p>
-        <p class="footer-privacy">
-          所有计算都在你的浏览器里完成，不发送任何数据。 ·
-          <a
-            href="https://github.com/1231234567812/AI-Playground"
-            target="_blank"
-            rel="noreferrer"
-            >GitHub</a
-          >
-          · 2027
+      <div class="wrap foot-in">
+        <p>教学模拟，不是真实模型；所有计算都在你的浏览器里完成。</p>
+        <p class="foot-links">
+          <a href="https://github.com/1231234567812/AI-Playground" target="_blank" rel="noreferrer">GitHub</a>
+          <span aria-hidden="true">·</span>
+          <span>2027</span>
         </p>
       </div>
     </footer>

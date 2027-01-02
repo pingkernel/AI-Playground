@@ -3,119 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="实验 01 · Token 切分：把一句话拆成 token，亲眼看 AI 认字的方式——成语、emoji、英文生僻词，切法全不一样。（教学模拟，非真实分词器）" />
+    <meta name="description" content="打一句话，看它被切成哪几块。（教学模拟）" />
     <title>01 · Token 切分 — AI 拆解实验室</title>
-    <!-- v4：站点 favicon（assets/favicon.svg 由实现波生成，此处只放引用） -->
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-    <!-- v4 双主题：防 FOUC 主题早置，须在样式表之前（经典同步脚本，勿加 defer/module） -->
+    <!-- 主题早置：防止深色模式闪白，须在样式表之前 -->
     <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../style.css" />
   </head>
-  <body>
-    <!-- 区 1 · sticky 页头：返回 + 教学模拟徽标 -->
+  <body class="page-lab">
     <header class="site-header">
-      <a class="nav-link" href="../index.html">← 返回首页</a>
-      <span class="badge badge--sim">教学模拟 · 近似分词</span>
-      <!-- v4 双主题：主题切换按钮，样式归 style.css .theme-toggle；点击委托在 js/theme.js，页面脚本无需处理 -->
-      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换深浅色主题">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="5" />
-          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-        </svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
-        </svg>
-      </button>
+      <div class="wrap site-head">
+        <a class="nav-link" href="../index.html"><span aria-hidden="true">←</span> 首页</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换深浅色主题">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+        </button>
+      </div>
     </header>
 
-    <main>
-      <!-- 区 2 · h1 与一句话结论 -->
+    <main class="wrap page">
       <section class="page-intro">
-        <h1>01 · Token 切分</h1>
-        <p class="conclusion">AI 不认字，它只认碎块。</p>
+        <p class="sim-note">实验 01 · 教学模拟（近似分词）</p>
+        <h1>Token 切分</h1>
+        <p class="conclusion">AI 不认字，只认碎块。</p>
       </section>
 
-      <!-- 区 3 · 比喻卡 -->
-      <section class="metaphor">
-        <article class="card">
-          <h2 class="metaphor-title">先打个比方</h2>
-          <p class="metaphor-text">超市扫码枪：超市扫码枪不认识整袋零食，它扫的是那串条码；AI 也不读整句，它读的是切块后的编号。</p>
-        </article>
-      </section>
-
-      <!-- 区 4 · 演示区 -->
       <section id="demo" class="playground">
         <article class="card">
-          <h2 class="demo-title">亲手切一刀</h2>
-          <p class="sim-note">模拟分词，结果与真实模型不同。</p>
-          <label class="field-label" for="token-input">输入一句话</label>
+          <label class="field-label" for="token-input">打一句话</label>
           <textarea class="input textarea" id="token-input" rows="3" maxlength="500" placeholder="打一句话，比如：画蛇添足"></textarea>
 
           <ul class="counters">
             <li class="counter">
               <span class="counter-num" id="n-token">0</span>
               <span class="counter-label">Token 数</span>
-              <span class="cred" data-tier="approx" tabindex="0" aria-label="这个数字靠规则估算，和真实结果可能差一点，别抠细节。" title="这个数字靠规则估算，和真实结果可能差一点，别抠细节。">近似值</span>
             </li>
             <li class="counter">
               <span class="counter-num" id="n-char">0</span>
               <span class="counter-label">字符数</span>
-              <span class="cred" data-tier="live" tabindex="0" aria-label="这个结果由你浏览器里的模拟分词器当场算出，改一个字就重算。" title="这个结果由你浏览器里的模拟分词器当场算出，改一个字就重算。">实时计算</span>
             </li>
             <li class="counter">
               <span class="counter-num" id="n-word">0</span>
               <span class="counter-label">词数</span>
-              <span class="cred" data-tier="live" tabindex="0" aria-label="这个结果由你浏览器里的模拟分词器当场算出，改一个字就重算。" title="这个结果由你浏览器里的模拟分词器当场算出，改一个字就重算。">实时计算</span>
             </li>
           </ul>
 
           <div class="toggles" role="group" aria-label="显示选项">
-            <button type="button" class="toggle" id="toggle-space" aria-pressed="false">显示空格 ␣</button>
+            <button type="button" class="toggle" id="toggle-space" aria-pressed="false">显示空格</button>
             <button type="button" class="toggle" id="toggle-id" aria-pressed="false">显示模拟编号</button>
           </div>
 
-          <div id="token-strip" class="token-strip" aria-live="polite">在上面打一句试试，这里会出现一排彩色 token 块</div>
-          <!-- JS 波渲染目标结构（class 已占位，勿删）：
-               <span class="tok" data-i="0">你<sup class="tok__id">#0</sup></span>
-               <span class="tok is-space">␣</span>   ← 「显示空格」开启时的空格可视化
-               .tok__id 为「显示模拟编号」开启时追加 -->
-          <p id="limit-note" class="limit-note" role="status" hidden>已到 500 字上限，再输入的内容不会被切分。</p>
+          <div id="token-strip" class="token-strip" aria-live="polite">打一句试试，这里会出现 token 块</div>
+          <p id="limit-note" class="limit-note" role="status" hidden>已到 500 字上限，多的不会算进去。</p>
         </article>
       </section>
 
-      <!-- 区 5 · 预设对照样本 -->
       <section class="presets">
-        <h2 class="presets-title">示例句子</h2>
+        <h2 class="presets-title">示例</h2>
         <div class="demo-presets">
           <button type="button" class="demo-chip" data-preset="画蛇添足">画蛇添足</button>
           <button type="button" class="demo-chip" data-preset="今天天气真不错">今天天气真不错</button>
           <button type="button" class="demo-chip" data-preset="unbelievable">unbelievable</button>
           <button type="button" class="demo-chip" data-preset="3.1415926">3.1415926</button>
           <button type="button" class="demo-chip" data-preset="😀🤖🍜">😀🤖🍜</button>
-          <button type="button" class="demo-chip" data-preset="👩‍🔬👩‍👩‍👧">👩‍🔬👩‍👩‍👧</button>
           <button type="button" class="demo-chip" data-preset="用Python写代码">用Python写代码</button>
-          <button type="button" class="demo-chip" data-preset="绝绝子yyds">绝绝子yyds</button>
         </div>
       </section>
 
-      <!-- 区 6 · 分步讲解 -->
-      <section class="steps">
-        <h2 class="steps-title">四步看懂</h2>
-        <ol class="steps-list">
-          <li class="step"><span class="step-num">1</span>你打的话先进来，按字和字母排队等着。</li>
-          <li class="step"><span class="step-num">2</span>分词器拿词表比对，能凑成词的先凑词。</li>
-          <li class="step"><span class="step-num">3</span>凑不上的拆成单字或半个词，各发一个编号。</li>
-          <li class="step"><span class="step-num">4</span>AI 拿到的不是你的原话，而是这一串编号。</li>
-        </ol>
+      <section class="math" aria-label="切分步骤">
+        <article class="card">
+          <details class="math-fold">
+            <summary>它是怎么切的？</summary>
+            <ol class="steps-list">
+              <li class="step"><span class="step-num">1</span>拿词表比对，能凑成词的先凑词。</li>
+              <li class="step"><span class="step-num">2</span>凑不上的拆成单字或半截词。</li>
+              <li class="step"><span class="step-num">3</span>AI 最后读到的是一串编号，不是你的原话。</li>
+            </ol>
+          </details>
+        </article>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p class="footer-note">所有计算都在你的浏览器里完成，不发送任何数据。</p>
-      <p class="footer-meta">想看真实分词？去 <a class="footer-link" href="https://tiktokenizer.com" target="_blank" rel="noreferrer">TikTokenizer</a> 对照验证。</p>
+      <div class="wrap foot-in">
+        <p>教学模拟，不是真实分词器；所有计算都在你的浏览器里完成。</p>
+        <p class="foot-links"><a href="https://tiktokenizer.com" target="_blank" rel="noreferrer">真实分词对比：TikTokenizer</a></p>
+      </div>
     </footer>
 
-    <!-- 页面私有样式归 style.css experiments 分区 -->
     <script type="module" src="../js/motion.js"></script>
     <script type="module" src="./token.js"></script>
   </body>
