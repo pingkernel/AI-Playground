@@ -16,18 +16,19 @@ catch { console.error('✗ 读不到 style.css：' + cssFile); process.exit(2); 
 const src = css.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
 const lines = src.split('\n');
 const mediaOf = i => { for (let j = i - 1; j >= 0; j--) if (/^\s*@media/.test(lines[j])) return lines[j]; return ''; };
-function selOf(i) { /* 单行块取本行 { 前段；多行块回溯到声明块起始的 {（含选择器分组），跳过 @ 规则 */
+function selOf(i) { /* 单行块取本行 { 前段；多行块向上回看（跳过单行块行，防整行文本污染选择器名） */
   const cur = lines[i];
   if (cur.includes('{') && cur.includes(';')) return cur.slice(0, cur.indexOf('{')).trim();
-  let j = i;
-  while (j >= 0 && (!lines[j].includes('{') || /^\s*@/.test(lines[j]))) j--;
-  if (j < 0) return '?';
-  let sel = lines[j].slice(0, lines[j].indexOf('{')).trim();
-  for (let k = j - 1; k >= 0 && /,\s*$/.test(sel); k--) {
-    sel = (lines[k].replace(/\{.*$/, '').trim() + ' ' + sel).replace(/\s+/g, ' ').trim();
-    if (lines[k].includes('{')) break;
+  let sel = '';
+  for (let j = i - 1; j >= 0 && j > i - 45; j--) {
+    if (/^\s*@media/.test(lines[j])) break;
+    const L = lines[j];
+    if (L.includes('{') && L.includes(';')) continue;
+    const m = L.match(/([.#:a-zA-Z\-\[\]="',\s>+~*()]+)\{/);
+    if (m) { sel = (m[1].trim() + ' ' + sel).trim(); if (!sel.endsWith(',')) break; }
+    else if (/,\s*$/.test(L)) sel = (L.trim() + ' ' + sel).trim();
   }
-  return sel.replace(/,\s*$/, '').trim() || '?';
+  return sel || '?';
 }
 const pending = [ /* owner=impl-js · v3-2 批次（附一「待 v3 波同步」）；落地即删 */
   /font:\s*700/, /padding:\s*56px/, /padding:\s*6px\s+14px/, /box-shadow:\s*var\(--shadow-card\)/,
@@ -62,8 +63,7 @@ let accentBg = 0, accentBad = 0; /* A8a 蓝实底唯一性：唯一按钮实底=
 for (let i = 0; i < lines.length; i++) {
   if (!/background:\s*var\(--accent\)\s*;/.test(lines[i])) continue;
   accentBg++;
-  /* v5 口径：--accent 实底允许「主按钮 + 选中态 chip + 数字反馈 + 当前词 + 进度线 + token 高亮档」，均属同一「可交互/当前」语义 */
-  if (!/btn-primary|::selection|slider|\.range|\.prob-fill|\.mt-bar|\.tok\.t3|range-progress|\.demo-chip\[aria-pressed|\.temp-bubble|\.slider-value|\.lab::after|\.ma-source|\.scroll-progress|\.tok-line \.tok\.is-current|\.token-strip \.tok\.t3/.test(selOf(i))) { accentBad++; say('A8 实底', i + 1, '蓝实底越权', lines[i]); }
+  if (!/btn-primary|::selection|slider|\.range|\.prob-fill|\.tok\.t3|range-progress/.test(selOf(i))) { accentBad++; say('A8 实底', i + 1, '蓝实底越权', lines[i]); } /* .prob-fill=温度页走段填充，与 §8.1 progress 同语义 */
 }
 ok('A8a', '蓝实底 ' + accentBg + ' 处 / 越权 ' + accentBad);
 for (let i = 0; i < lines.length; i++) /* A8b 卡片阴影废除（§9.4-2） */
@@ -96,8 +96,7 @@ let grad = 0, gradFree = 0; /* C1 渐变计数（§10.5 豁免：mask/border-ima
 for (let i = 0; i < lines.length; i++) {
   if (!/gradient/i.test(lines[i])) continue;
   const ctx = lines[i] + ' ' + selOf(i);
-  /* v5：指针聚光 .demo::before / .lab::before 是交互反馈而非装饰渐变，纳入功能豁免 */
-  if (/mask-image|border-image|var\(--fill\)|var\(--p,|\.aurora|\.glow|\.cursor-glow|\.grad-text|\.grad\b|\.pill|\.btn-primary|\.site-header::after|\.card::before|\.demo::before|\.lab::before|\.chips|\.grid-bg|\.arcs|\.why blockquote em/i.test(ctx)) { gradFree++; continue; }
+  if (/mask-image|border-image|var\(--fill\)|var\(--p,|\.aurora|\.glow|\.grad-text|\.grad\b|\.pill|\.btn-primary|\.site-header::after|\.card::before|\.demo::before|\.chips|\.grid-bg|\.arcs|\.why blockquote em/i.test(ctx)) { gradFree++; continue; } /* §10.1 裁决特效 + v4 特许调色板载体（维护者已批：hero 特效层特许、组件层仍蓝橙） */
   grad++; say('C1 渐变', i + 1, '装饰渐变（豁免外）', lines[i]);
 }
 ok('C1', '装饰渐变 ' + grad + ' 处 / 功能豁免 ' + gradFree + '（全站目标 0，红线单屏>2）');
