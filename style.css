@@ -532,26 +532,9 @@ h1 {
   text-wrap: balance;
 }
 
-/* React Bits 风格：流光渐变强调字（#A9CDB8 × #123B36） */
+/* 标题强调字：实色，不做渐变文字 */
 .grad {
-  background: linear-gradient(
-    110deg,
-    var(--accent) 0%,
-    var(--palette-sage) 38%,
-    var(--text) 50%,
-    var(--accent) 62%,
-    var(--palette-sage) 100%
-  );
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shiny-sweep 4.5s linear infinite;
-}
-
-@keyframes shiny-sweep {
-  0% { background-position: 200% 50%; }
-  100% { background-position: -40% 50%; }
+  color: var(--accent);
 }
 
 .hero-sub {
@@ -1953,26 +1936,6 @@ body > main:not(.wrap) {
 a.card::after,
 .demo::after {
   content: none;
-}
-
-/* Hero 状态点呼吸与下划线笔触展开 */
-.pill .dot {
-  animation: dot-breathe 2.6s ease-in-out infinite;
-}
-
-@keyframes dot-breathe {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.38); opacity: 0.55; }
-}
-
-.grad::after {
-  transform-origin: 0 50%;
-  animation: underline-draw 0.85s var(--ease) 0.32s both;
-}
-
-@keyframes underline-draw {
-  from { transform: scaleX(0); opacity: 0; }
-  to { transform: scaleX(1); opacity: 1; }
 }
 
 /* Bento 卡片小样微动效 */
