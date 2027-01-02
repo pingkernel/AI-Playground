@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- 构图:等距立方体被水平拆成两半（#123B36 深松针 / #A9CDB8 鼠尾草青） -->
-  <g fill="#123B36">
+  <!-- 构图:等距立方体被水平拆成两半（青绿 #387C6D / 陶土珊瑚 #E9896A / 墨蓝 #343F56） -->
+  <g fill="#387C6D">
     <path d="M32 7 L52 18 L32 29 L12 18 Z"/>
-    <path d="M12 18 L32 29 L32 40 L12 29 Z" opacity=".78"/>
-    <path d="M52 18 L32 29 L32 40 L52 29 Z" opacity=".92"/>
+    <path d="M12 18 L32 29 L32 40 L12 29 Z" opacity=".72"/>
+    <path d="M52 18 L32 29 L32 40 L52 29 Z" opacity=".9"/>
     <rect x="9.8" y="29.8" width="4.4" height="4.4" transform="rotate(45 12 32)"/>
   </g>
-  <g fill="#A9CDB8">
-    <path d="M12 35 L32 46 L32 57 L12 46 Z" opacity=".82"/>
-    <path d="M52 35 L32 46 L32 57 L52 46 Z" opacity=".98"/>
+  <g fill="#E9896A">
+    <path d="M12 35 L32 46 L32 57 L12 46 Z" opacity=".78"/>
+    <path d="M52 35 L32 46 L32 57 L52 46 Z" opacity=".95"/>
     <rect x="49.8" y="29.8" width="4.4" height="4.4" transform="rotate(45 52 32)"/>
   </g>
-  <circle cx="32" cy="43" r="2.5" fill="#123B36"/>
+  <circle cx="32" cy="43" r="2.5" fill="#343F56"/>
 </svg>

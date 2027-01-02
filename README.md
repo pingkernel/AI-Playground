@@ -39,13 +39,13 @@ python3 -m http.server 8000
 ## 技术与设计
 
 - **零依赖静态架构**：HTML5 + CSS3 + 原生 ES Module JavaScript + SVG，部署于 GitHub Pages。
-- **视觉与排版**：编辑排版思路——大字号衬线标题、清晰无衬线正文、等宽数字、发丝细线分隔；实验列表整行可点，标签只用于教学模拟提示。
-- **配色方案**：墨底 `#10151F` + 鼠尾草 `#A9CDB8` + 松针 `#123B36`，浅色为暖纸 `#F8F5F1`；双主题均通过 WCAG AA 对比度校验。
-- **细节与动效**（参考 wodniack.dev、vanguart.com、Aceternity UI、React Bits 等公开作品的手法，纯原生实现，无框架无外链）：
-  - 逐字标题入场、离屏元素轻入场、细滚动进度线
-  - 指针聚光与跟随细环（仅精准指针设备）
-  - 主题切换圆形扩散 + 跨页原生 View Transitions
-  - 连续曲线圆角（`corner-shape: squircle`，旧浏览器平滑回退）
+- **视觉与排版**：参考 [`dsh-guizang-design`](https://github.com/op7418/dsh-guizang-design) 编辑排版思路——衬线标题、清晰中文无衬线正文（`17px / 1.85`）、等宽数字与发丝细线分隔，减少冗余重卡片。
+- **配色方案**：[ColorHunt #F8F5F1 / #E9896A / #387C6D / #343F56](https://colorhunt.co/palette/f8f5f1e9896a387c6d343f56)，支持深色（墨蓝）/ 浅色（暖纸）双主题，均通过 WCAG AA 对比度校验。
+- **细节与动效**：
+  - 连续曲线圆角（`corner-shape: squircle`，老浏览器平滑回退）
+  - 主题切换圆形扩散（View Transitions API）
+  - 跨页原生过渡（`@view-transition { navigation: auto; }`）
+  - 分层滚动/指针视差、轻盈水墨拖尾与点击涟漪
   - 全面尊重 `prefers-reduced-motion: reduce`
 
 ---
